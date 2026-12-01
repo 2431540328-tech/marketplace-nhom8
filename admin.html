@@ -256,7 +256,7 @@
                 <p>Phạm vi: Quản trị tất cả các Gian hàng, Người mua, Danh mục gốc, Dòng tiền & Khiếu nại</p>
             </div>
             <div style="display:flex; gap:10px; align-items:center;">
-                <a href="buyer.html" class="btn btn-pastel" style="text-decoration:none;">🛍️ Xem Giao Diện Buyer</a>
+                <a href="buyer.html" class="btn btn-pastel" style="text-decoration:none;">Xem Giao Diện Buyer</a>
             </div>
         </div>
 
@@ -296,12 +296,12 @@
 
                 <div class="grid-2">
                     <div class="card-box">
-                        <h3 class="card-title">📈 Biểu Đồ Doanh Thu GMV Theo Gian Hàng</h3>
+                        <h3 class="card-title">Biểu Đồ Doanh Thu GMV Theo Gian Hàng</h3>
                         <div class="chart-bars" id="adminChartBars"></div>
                     </div>
 
                     <div class="card-box">
-                        <h3 class="card-title">🏆 Bảng Xếp Hạng Top Các Shop Bán Chạy Nhất</h3>
+                        <h3 class="card-title">Bảng Xếp Hạng Top Các Shop Bán Chạy Nhất</h3>
                         <table>
                             <thead>
                                 <tr>
@@ -325,7 +325,7 @@
             <div id="tab-users" class="tab-panel">
                 <div class="card-box">
                     <h3 class="card-title">
-                        <span>👥 Danh Sách Khách Hàng (Buyer) & Người Bán (Seller)</span>
+                        <span>Danh Sách Khách Hàng (Buyer) & Người Bán (Seller)</span>
                         <span style="font-size:12px; color:#6a1b9a;">Duyệt KYC Seller mới hoặc Khóa (Ban) tài khoản vi phạm</span>
                     </h3>
                     <table>
@@ -344,7 +344,7 @@
                 </div>
 
                 <div class="card-box">
-                    <h3 class="card-title">🏪 Phê Duyệt Hồ Sơ Mở Gian Hàng (KYC Shop)</h3>
+                    <h3 class="card-title">Phê Duyệt Hồ Sơ Mở Gian Hàng (KYC Shop)</h3>
                     <table>
                         <thead>
                             <tr>
@@ -367,7 +367,7 @@
             <div id="tab-categories" class="tab-panel">
                 <div class="grid-2">
                     <div class="card-box">
-                        <h3 class="card-title" id="catFormTitle">📑 Tạo Danh Mục Ngành Hàng Lớn</h3>
+                        <h3 class="card-title" id="catFormTitle">Tạo Danh Mục Ngành Hàng Lớn</h3>
                         <p style="font-size:12px; color:#6a1b9a; margin-bottom:12px;">
                             * Chỉ Admin mới có quyền tạo/sửa/xóa danh mục lớn. Seller chỉ được chọn danh mục có sẵn khi đăng bán.
                         </p>
@@ -414,7 +414,7 @@
             <div id="tab-products" class="tab-panel">
                 <div class="card-box">
                     <h3 class="card-title">
-                        <span>📦 Kiểm Duyệt Tất Cả Sản Phẩm Của Mọi Seller</span>
+                        <span>Kiểm Duyệt Tất Cả Sản Phẩm Của Mọi Seller</span>
                         <span style="font-size:12px; color:#d81b60;">Duyệt hiển thị, Từ chối hàng giả/hàng cấm hoặc Ép xóa vĩnh viễn</span>
                     </h3>
                     <table>
@@ -441,7 +441,7 @@
             <div id="tab-orders" class="tab-panel">
                 <div class="card-box">
                     <h3 class="card-title">
-                        <span>⚖️ Giám Sát Đơn Hàng Toàn Sàn & Phán Quyết Tranh Chấp</span>
+                        <span>Giám Sát Đơn Hàng Toàn Sàn & Phán Quyết Tranh Chấp</span>
                         <span style="font-size:12px; color:#6a1b9a;">Bảo vệ quyền lợi Người mua khi có khiếu nại đổi trả với Seller</span>
                     </h3>
                     <table>
@@ -468,7 +468,7 @@
             <div id="tab-finance" class="tab-panel">
                 <div class="grid-2">
                     <div class="card-box">
-                        <h3 class="card-title">🏦 Duyệt Lệnh Rút Tiền Doanh Thu Của Seller</h3>
+                        <h3 class="card-title">Duyệt Lệnh Rút Tiền Doanh Thu Của Seller</h3>
                         <table>
                             <thead>
                                 <tr>
@@ -484,7 +484,7 @@
                     </div>
 
                     <div class="card-box">
-                        <h3 class="card-title">💵 Đối Soát Dòng Tiền Giữa Sàn & Các Shop</h3>
+                        <h3 class="card-title">Đối Soát Dòng Tiền Giữa Sàn & Các Shop</h3>
                         <table>
                             <thead>
                                 <tr>
@@ -708,8 +708,8 @@
                         <td><b>${s.commissionRate || 5}%</b></td>
                         <td><span class="badge ${stBadge}">${s.status}</span></td>
                         <td>
-                            ${s.status !== 'Active' ? `<button class="btn btn-green" onclick="updateShopKyc('${s._id}', 'Active')">✅ Phê Duyệt Shop</button>` : ''}
-                            ${s.status !== 'Đã khóa' ? `<button class="btn btn-danger" onclick="updateShopKyc('${s._id}', 'Đã khóa')">🚫 Khóa Gian Hàng</button>` : ''}
+                            ${s.status !== 'Active' ? `<button class="btn btn-green" onclick="updateShopKyc('${s._id}', 'Active')">Phê Duyệt Shop</button>` : ''}
+                            ${s.status !== 'Đã khóa' ? `<button class="btn btn-danger" onclick="updateShopKyc('${s._id}', 'Đã khóa')">Khóa Gian Hàng</button>` : ''}
                         </td>
                     </tr>
                 `;

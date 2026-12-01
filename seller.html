@@ -45,6 +45,7 @@
         .menu-item {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 10px;
             padding: 12px 15px;
             color: #4a148c;
@@ -68,6 +69,15 @@
             border-color: #d81b60;
             box-shadow: 0 4px 12px rgba(216, 27, 96, 0.18);
             font-weight: 800;
+        }
+        .menu-badge {
+            background: #d81b60;
+            color: white;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 2px 7px;
+            border-radius: 10px;
+            display: none;
         }
         .sidebar-footer {
             padding: 16px;
@@ -147,9 +157,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
-        .grid-2 { display: grid; grid-template-columns: 1fr 1.35fr; gap: 22px; }
+        .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; align-items: start; }
         @media (max-width: 1000px) { .grid-2 { grid-template-columns: 1fr; } }
 
         /* Form Controls */
@@ -282,16 +294,20 @@
     <!-- SIDEBAR SELLER -->
     <div class="sidebar">
         <div class="sidebar-header">
-            <h2> SELLER </h2>
-            <div class="shop-badge-header" id="sidebarShopName">🏪 Đang tải gian hàng...</div>
+            <h2>🌸 SELLER CENTER</h2>
+            <div class="shop-badge-header" id="sidebarShopName">Đang tải gian hàng...</div>
         </div>
         <div class="sidebar-menu">
-            <a class="menu-item active" onclick="switchTab('tab-products', this)">Quản Lý Sản Phẩm</a>
-            <a class="menu-item" onclick="switchTab('tab-orders', this)">Quản Lý Đơn Hàng</a>
-            <a class="menu-item" onclick="switchTab('tab-shipping', this)">Kho & Vận Chuyển</a>
-            <a class="menu-item" onclick="switchTab('tab-chat', this)">Chăm Sóc Khách Hàng</a>
-            <a class="menu-item" onclick="switchTab('tab-reports', this)">Báo Cáo Thống Kê</a>
-            <a class="menu-item" onclick="switchTab('tab-finance', this)">Quản Lý Tài Chính</a>
+            <a class="menu-item active" onclick="switchTab('tab-products', this)"><span>Quản Lý Sản Phẩm</span></a>
+            <a class="menu-item" onclick="switchTab('tab-bargains', this)">
+                <span>Quản Lý Mặc Cả</span>
+                <span class="menu-badge" id="pendingBargainBadge">0</span>
+            </a>
+            <a class="menu-item" onclick="switchTab('tab-orders', this)"><span>Quản Lý Đơn Hàng</span></a>
+            <a class="menu-item" onclick="switchTab('tab-shipping', this)"><span>Kho & Vận Chuyển</span></a>
+            <a class="menu-item" onclick="switchTab('tab-chat', this)"><span>Chăm Sóc Khách Hàng</span></a>
+            <a class="menu-item" onclick="switchTab('tab-reports', this)"><span>Báo Cáo Thống Kê</span></a>
+            <a class="menu-item" onclick="switchTab('tab-finance', this)"><span>Quản Lý Tài Chính</span></a>
         </div>
         <div class="sidebar-footer">
             <div style="font-size:13px; color:#4a148c; font-weight:800; margin-bottom:10px;">
@@ -306,11 +322,11 @@
         <div class="topbar">
             <div class="topbar-title">
                 <h1>KÊNH NGƯỜI BÁN - QUẢN LÝ GIAN HÀNG RIÊNG</h1>
-                <p>Phạm vi: Chỉ quản lý sản phẩm, đơn hàng và dòng tiền thuộc Shop của bạn</p>
+                <p>Phạm vi: Chỉ quản lý sản phẩm, mặc cả, đơn hàng và dòng tiền thuộc Shop của bạn</p>
             </div>
             <div style="display:flex; gap:12px; align-items:center;">
                 <span class="badge badge-purple" id="shopStatusBadge">Trạng thái: Active</span>
-                <a href="buyer.html" class="btn btn-pastel" style="text-decoration:none;">🛍️ Xem Trang Mua Sắm</a>
+                <a href="buyer.html" class="btn btn-pastel" style="text-decoration:none;">Xem Trang Mua Sắm</a>
             </div>
         </div>
 
@@ -378,31 +394,13 @@
                         </div>
                     </div>
 
-                    <!-- Duyệt Mặc Cả & Đăng ký Flash Sale nhanh -->
-                    <div>
-                        <div class="card-box">
-                            <h3 class="card-title">
-                                <span>🔥 Yêu Cầu Khách Trả Giá (Mặc Cả) Vào Shop</span>
-                                <span class="badge badge-purple">Tự động thêm vào giỏ khách khi duyệt</span>
-                            </h3>
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>Khách Hàng</th>
-                                        <th>Sản Phẩm</th>
-                                        <th>Giá Gốc</th>
-                                        <th>Giá Khách Trả</th>
-                                        <th>Phản Hồi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="bargainTableBody"></tbody>
-                            </table>
-                        </div>
-
-                        <div class="card-box" style="background:#fff9fb;">
-                            <h3 class="card-title">🎉 Chương Trình Khuyến Mãi Của Sàn Đang Mở</h3>
-                            <div id="platformPromoList" style="font-size:13px;"></div>
-                        </div>
+                    <!-- Chương trình Khuyến mãi của sàn -->
+                    <div class="card-box" style="background:#fff9fb;">
+                        <h3 class="card-title">🎉 Chương Trình Khuyến Mãi Của Sàn Đang Mở</h3>
+                        <p style="font-size:12.5px; color:#6a1b9a; margin-bottom:12px;">
+                            Bạn có thể đăng ký cho sản phẩm của shop tham gia các chiến dịch Flash Sale dưới đây ở khung bên trái:
+                        </p>
+                        <div id="platformPromoList" style="font-size:13px;"></div>
                     </div>
                 </div>
 
@@ -426,6 +424,40 @@
                             </tr>
                         </thead>
                         <tbody id="sellerProductTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 TAB MỚI RIÊNG BIỆT: QUẢN LÝ MẶC CẢ / TRẢ GIÁ
+                 ========================================== -->
+            <div id="tab-bargains" class="tab-panel">
+                <div class="card-box">
+                    <h3 class="card-title">
+                        <span>🤝 Quản Lý Yêu Cầu Mặc Cả / Trả Giá Từ Khách Hàng</span>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button class="btn btn-pastel" onclick="filterBargains('ALL')">Tất cả</button>
+                            <button class="btn btn-pastel" onclick="filterBargains('Chờ Shop duyệt')">Chờ duyệt</button>
+                            <button class="btn btn-pastel" onclick="filterBargains('Đã chấp nhận')">Đã chấp nhận</button>
+                            <button class="btn btn-pastel" onclick="filterBargains('Từ chối')">Đã từ chối</button>
+                        </div>
+                    </h3>
+                    <p style="font-size:12.5px; color:#6a1b9a; margin-bottom:14px;">
+                        💡 Khi bạn bấm <b>"Duyệt bán"</b>, sản phẩm sẽ tự động được thêm vào Giỏ hàng của khách với mức giá chốt mặc cả.
+                    </p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Khách Hàng</th>
+                                <th>Sản Phẩm</th>
+                                <th>Giá Gốc Niêm Yết</th>
+                                <th>Giá Khách Trả</th>
+                                <th>Mức Giảm Đề Xuất</th>
+                                <th>Trạng Thái</th>
+                                <th>Phản Hồi Của Shop</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bargainTableBody"></tbody>
                     </table>
                 </div>
             </div>
@@ -471,7 +503,7 @@
                         <h3 class="card-title">🚚 Thiết Lập Phí Vận Chuyển & Đóng Gói</h3>
                         <div class="form-group">
                             <label>Tên Gian Hàng Của Bạn</label>
-                            <input type="text" id="cfgShopName" class="form-control" readonly>
+                            <input type="text" id="cfgShopName" class="form-control">
                         </div>
                         <div class="form-group">
                             <label>Mô tả Gian hàng</label>
@@ -666,11 +698,13 @@
         let currentShop = null;
         let sellerProducts = [];
         let sellerOrders = [];
+        let sellerBargains = [];
         let allCategories = [];
         let allPromotions = [];
         let allChats = [];
         let activeBuyerChat = 'nguyenvana';
         let orderFilterStatus = 'ALL';
+        let bargainFilterStatus = 'ALL';
 
         function switchTab(tabId, el) {
             document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -678,7 +712,8 @@
             document.getElementById(tabId).classList.add('active');
             el.classList.add('active');
 
-            if (tabId === 'tab-products') { loadCategoriesAndPromos(); loadSellerProducts(); loadBargains(); }
+            if (tabId === 'tab-products') { loadCategoriesAndPromos(); loadSellerProducts(); }
+            if (tabId === 'tab-bargains') loadBargains();
             if (tabId === 'tab-orders') loadSellerOrders();
             if (tabId === 'tab-shipping') { loadShopInfo(); loadSellerProducts(); }
             if (tabId === 'tab-chat') loadChats();
@@ -723,10 +758,10 @@
                         allPromotions.map(p => `<option value="${p.title} (-${p.discountPercent}%)">${p.title} (Mã: ${p.code} - Giảm ${p.discountPercent}%)</option>`).join('');
 
                     document.getElementById('platformPromoList').innerHTML = allPromotions.map(p => `
-                        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px dashed #f4acb7;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px dashed #f4acb7;">
                             <div>
                                 <b style="color:#d81b60;">${p.title}</b>
-                                <span class="badge badge-purple" style="margin-left:6px;">Mã: ${p.code} (-${p.discountPercent}%)</span>
+                                <div style="margin-top:4px;"><span class="badge badge-purple">Mã: ${p.code} (-${p.discountPercent}%)</span></div>
                             </div>
                             <span class="badge badge-success">${p.status}</span>
                         </div>
@@ -863,29 +898,62 @@
             loadSellerProducts();
         }
 
+        // TAB RIÊNG: QUẢN LÝ MẶC CẢ
+        function filterBargains(status) {
+            bargainFilterStatus = status;
+            renderBargains();
+        }
+
         async function loadBargains() {
             const res = await Auth.apiFetch(`${API_BASE}/bargains`);
             if (!res.ok) return;
-            const list = await res.json();
+            sellerBargains = await res.json();
+
+            // Cập nhật số lượng chờ duyệt lên badge ở Sidebar
+            const pendingCount = sellerBargains.filter(b => b.status === 'Chờ Shop duyệt').length;
+            const badgeEl = document.getElementById('pendingBargainBadge');
+            if (pendingCount > 0) {
+                badgeEl.innerText = pendingCount;
+                badgeEl.style.display = 'inline-block';
+            } else {
+                badgeEl.style.display = 'none';
+            }
+
+            renderBargains();
+        }
+
+        function renderBargains() {
             const tbody = document.getElementById('bargainTableBody');
-            if (list.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#888;">Chưa có yêu cầu trả giá nào.</td></tr>`;
+            const filtered = bargainFilterStatus === 'ALL'
+                ? sellerBargains
+                : sellerBargains.filter(b => b.status === bargainFilterStatus);
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#888; padding:25px;">Không có yêu cầu mặc cả nào trong mục này.</td></tr>`;
                 return;
             }
-            tbody.innerHTML = list.slice(0, 6).map(b => `
-                <tr>
-                    <td><b>${b.buyerName}</b></td>
-                    <td>${b.productName}</td>
-                    <td style="text-decoration:line-through; color:#888;">${Number(b.originalPrice).toLocaleString()}đ</td>
-                    <td style="color:#d81b60; font-weight:800;">${Number(b.offeredPrice).toLocaleString()}đ</td>
-                    <td>
-                        ${b.status === 'Chờ Shop duyệt' ? `
-                            <button class="btn btn-green" onclick="respondBargain('${b._id}', 'Đã chấp nhận')">Duyệt</button>
-                            <button class="btn btn-danger" onclick="respondBargain('${b._id}', 'Từ chối')">Từ chối</button>
-                        ` : `<span class="badge badge-purple">${b.status}</span>`}
-                    </td>
-                </tr>
-            `).join('');
+
+            tbody.innerHTML = filtered.map(b => {
+                const discountPct = b.originalPrice > 0 ? Math.round((1 - b.offeredPrice / b.originalPrice) * 100) : 0;
+                const badgeClass = b.status === 'Đã chấp nhận' ? 'badge-success' : (b.status === 'Từ chối' ? 'badge-danger' : 'badge-pending');
+
+                return `
+                    <tr>
+                        <td><b>👤 ${b.buyerName}</b></td>
+                        <td><b style="color:#4a148c;">${b.productName}</b></td>
+                        <td style="text-decoration:line-through; color:#888;">${Number(b.originalPrice).toLocaleString('vi-VN')}đ</td>
+                        <td style="color:#d81b60; font-weight:900; font-size:14px;">${Number(b.offeredPrice).toLocaleString('vi-VN')}đ</td>
+                        <td><span class="badge badge-purple">-${discountPct}%</span></td>
+                        <td><span class="badge ${badgeClass}">${b.status}</span></td>
+                        <td style="display:flex; gap:6px;">
+                            ${b.status === 'Chờ Shop duyệt' ? `
+                                <button class="btn btn-green" onclick="respondBargain('${b._id}', 'Đã chấp nhận')">✅ Duyệt bán</button>
+                                <button class="btn btn-danger" onclick="respondBargain('${b._id}', 'Từ chối')">✖ Từ chối</button>
+                            ` : `<span style="font-size:12px; color:#888;">Đã phản hồi</span>`}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
         }
 
         async function respondBargain(id, status) {
@@ -893,6 +961,9 @@
                 method: 'PUT',
                 body: JSON.stringify({ status })
             });
+            if (status === 'Đã chấp nhận') {
+                alert('✅ Đã chấp nhận giá mặc cả! Sản phẩm đã tự động thêm vào giỏ hàng của khách.');
+            }
             loadBargains();
         }
 
@@ -1008,20 +1079,21 @@
 
         // TAB 3: LƯU CẤU HÌNH KHO & VẬN CHUYỂN
         async function saveShippingConfig() {
-            const description = document.getElementById('cfgShopDesc').value.trim();
-            const shippingFee = Number(document.getElementById('cfgShippingFee').value);
-            const packagingNote = document.getElementById('cfgPackaging').value.trim();
-            const shippingPartners = Array.from(document.querySelectorAll('.carrier-cb:checked')).map(cb => cb.value);
+    const shop_name = document.getElementById('cfgShopName').value.trim();
+    const description = document.getElementById('cfgShopDesc').value.trim();
+    const shippingFee = Number(document.getElementById('cfgShippingFee').value);
+    const packagingNote = document.getElementById('cfgPackaging').value.trim();
+    const shippingPartners = Array.from(document.querySelectorAll('.carrier-cb:checked')).map(cb => cb.value);
 
-            const res = await Auth.apiFetch(`${API_BASE}/seller/shop`, {
-                method: 'PUT',
-                body: JSON.stringify({ description, shippingFee, packagingNote, shippingPartners })
-            });
-            if (res.ok) {
-                alert('🚚 Đã lưu cấu hình phí vận chuyển, quy chuẩn đóng gói và đối tác giao nhận!');
-                loadShopInfo();
-            }
-        }
+    const res = await Auth.apiFetch(`${API_BASE}/seller/shop`, {
+        method: 'PUT',
+        body: JSON.stringify({ shop_name, description, shippingFee, packagingNote, shippingPartners })
+    });
+    if (res.ok) {
+        alert('Đã lưu tên Shop và cấu hình vận chuyển!');
+        loadShopInfo();
+    }
+}
 
         // TAB 4: CHAT CSKH
         async function loadChats() {

@@ -181,8 +181,13 @@
                 </div>
             </div>
 
+            <div id="sellerShopGroup" class="form-group" style="display:none;">
+    <label>Tên Gian Hàng (Shop) của bạn (*)</label>
+    <input type="text" id="regShopName" class="form-control" placeholder="VD: Nhà Xinh Decor">
+</div>
+
             <div id="sellerNoteBox" style="display:none; background:#fff0f5; border:1.5px dashed #d81b60; padding:10px 14px; border-radius:12px; font-size:12px; color:#ad1457; font-weight:700; margin-bottom:12px;">
-                🏪 <b>Lưu ý cho Người Bán (Seller):</b> Hệ thống sẽ tự động khởi tạo Gian hàng cho bạn và gửi hồ sơ KYC để Admin sàn phê duyệt!
+                <b>Lưu ý cho Người Bán (Seller):</b> Hệ thống sẽ tự động khởi tạo Gian hàng cho bạn và gửi hồ sơ KYC để Admin sàn phê duyệt!
             </div>
 
             <button class="btn-register-submit" onclick="submitRegister()">
@@ -209,6 +214,7 @@
         function selectRole(role) {
             document.getElementById('selectedRole').value = role;
             document.getElementById('cardBuyer').classList.toggle('active', role === 'Buyer');
+            document.getElementById('sellerShopGroup').style.display = role === 'Seller' ? 'block' : 'none';
             document.getElementById('cardSeller').classList.toggle('active', role === 'Seller');
             document.getElementById('sellerNoteBox').style.display = role === 'Seller' ? 'block' : 'none';
         }
@@ -227,6 +233,13 @@
             const password = document.getElementById('regPassword').value;
             const confirmPw = document.getElementById('regConfirmPassword').value;
             const role = document.getElementById('selectedRole').value;
+            const shop_name = document.getElementById('regShopName').value.trim();
+if (role === 'Seller' && !shop_name) {
+    return showError('Vui lòng nhập Tên Gian Hàng của bạn!');
+}
+
+// Trong phần body của fetch:
+body: JSON.stringify({ username, full_name, email, phone, password, role, shop_name })
 
             if (!username || !full_name || !password) {
                 return showError('Vui lòng nhập đầy đủ Tên đăng nhập, Họ tên và Mật khẩu!');
