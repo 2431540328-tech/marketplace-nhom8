@@ -75,7 +75,7 @@
             font-size: 18px;
             font-weight: 900;
             margin-bottom: 16px;
-            border-bottom: 2px dashed #f4acb7;
+            border-bottom: 2px solid #f4acb7;
             padding-bottom: 10px;
             display: flex;
             justify-content: space-between;
@@ -172,7 +172,7 @@
             display: flex;
             justify-content: space-between;
             padding-top: 12px;
-            border-top: 2px dashed #f4acb7;
+            border-top: 2px solid #f4acb7;
             font-size: 18px;
             font-weight: 900;
             color: #d81b60;
@@ -193,23 +193,102 @@
             transition: 0.2s;
         }
         .btn-checkout-next:hover { transform: translateY(-2px); opacity: 0.95; }
+    
+/* ===== Giữ tông hồng, bỏ các chi tiết hoa mỹ ===== */
+* { box-shadow: none !important; text-shadow: none !important; }
+*:not(img):not(input[type=checkbox]) { border-radius: 6px !important; }
+*:hover { transform: none !important; }
+.tab-view.active, .tab-panel.active, .modal-box { animation: none !important; }
+
+.navbar { backdrop-filter: none !important; background: #fff !important; border-bottom-width: 1px !important; }
+.brand-logo span { background: none !important; -webkit-text-fill-color: #d81b60 !important; color: #d81b60 !important; font-size: 21px !important; font-weight: 700 !important; }
+.nav-tab-btn { border-width: 1px !important; font-weight: 600 !important; }
+.btn-cart-top, .btn-register { background: #d81b60 !important; font-weight: 600 !important; }
+.btn-cart-top:hover, .btn-register:hover { background: #ad1457 !important; opacity: 1 !important; }
+.btn-login { border-width: 1px !important; font-weight: 600 !important; }
+.btn-nav, .btn-card, .btn, .btn-logout, .user-chip { font-weight: 600 !important; border-width: 1px; }
+
+.hero-banner { background: #fbe0e7 !important; border: 1px solid #f4acb7 !important; color: #4a148c !important; }
+.hero-title { font-size: 26px !important; font-weight: 700 !important; }
+.hero-sub { font-weight: 500 !important; }
+.hero-badge { background: #fff !important; border: 1px solid #f4acb7 !important; font-weight: 600 !important; }
+.hero-promo-box { background: #fff !important; border: 1px solid #f4acb7 !important; }
+
+.section-title { font-size: 17px !important; font-weight: 700 !important; }
+.cat-card, .filter-bar, .card-box, .stat-card, .product-card, .chat-container, .chat-messages { border-width: 1px !important; }
+.card-title { font-size: 15px !important; font-weight: 700 !important; border-bottom: 1px solid #f4acb7 !important; }
+.stat-card .value { font-weight: 700 !important; }
+.stat-card h3, th, .form-group label { font-weight: 600 !important; }
+.form-control { border-width: 1px !important; }
+th { border-bottom-width: 1px !important; }
+.badge, .shop-tag, .badge-stock, .badge-sale { font-weight: 600 !important; }
+
+/* Sidebar admin / seller: hồng phẳng, bỏ gradient */
+.sidebar { background: #f9d1da !important; border-right: 1px solid #f4acb7 !important; }
+.sidebar-header, .sidebar-footer { border-color: #f4acb7 !important; border-style: solid !important; border-width: 0 0 1px 0 !important; }
+.sidebar-footer { border-width: 1px 0 0 0 !important; background: transparent !important; }
+.sidebar-header h2 { font-size: 17px !important; font-weight: 700 !important; }
+.sidebar-header p, .shop-badge-header { background: #fff !important; font-weight: 500 !important; }
+.menu-item { background: transparent !important; border: 0 !important; border-left: 3px solid transparent !important; font-weight: 500 !important; }
+.menu-item:hover { background: rgba(255,255,255,.6) !important; }
+.menu-item.active { background: #fff !important; border-left-color: #d81b60 !important; font-weight: 600 !important; }
+.topbar { background: #fff !important; border-bottom-width: 1px !important; }
+.topbar h1, .topbar-title h1 { font-size: 17px !important; font-weight: 700 !important; }
+
+.bar-fill { background: #d81b60 !important; }
+.chart-bars { border-bottom-width: 1px !important; }
+
+.modal-overlay { backdrop-filter: none !important; }
+.modal-box, .modal-card { border-width: 1px !important; }
+.shipping-label-box { border-width: 1px !important; }
+.footer { border-top-width: 1px !important; font-weight: 500 !important; }
+
+/* Trang đăng nhập / đăng ký / giỏ hàng / thanh toán */
+body { background: #fff5f8 !important; }
+.auth-wrapper, .reg-container { border: 1px solid #f4acb7 !important; }
+.auth-banner, .reg-header, .cart-header-banner { background: #fbe0e7 !important; color: #4a148c !important; }
+.reg-header { border-bottom: 1px solid #f4acb7 !important; }
+.auth-banner h1, .reg-header h1, .cart-header-banner h1 { font-size: 22px !important; font-weight: 700 !important; }
+.cart-header-banner { border: 1px solid #f4acb7 !important; }
+.feature-item { background: #fff !important; border: 1px solid #f4acb7 !important; font-weight: 600 !important; }
+.auth-title { font-size: 21px !important; font-weight: 700 !important; }
+.btn-submit, .btn-register-submit, .btn-checkout-next, .btn-confirm-pay { background: #d81b60 !important; font-weight: 600 !important; }
+.btn-submit:hover, .btn-register-submit:hover, .btn-checkout-next:hover, .btn-confirm-pay:hover { background: #ad1457 !important; opacity: 1 !important; }
+.btn-back, .btn-demo, .btn-sandbox-link { border-width: 1px !important; font-weight: 600 !important; }
+.btn-back { background: #fff !important; }
+.btn-demo { background: #fff !important; }
+.form-control { border-width: 1px !important; }
+.quick-demo, .summary-total, .total-final, .qr-preview-box { border-top-style: solid !important; }
+.quick-demo { border-top-width: 1px !important; }
+.summary-total, .total-final { border-top-width: 1px !important; }
+.order-item { border-bottom-style: solid !important; }
+.qr-preview-box { background: #fff0f5 !important; border: 1px solid #d81b60 !important; }
+.qr-img { border-width: 1px !important; }
+.role-card, .method-card { border-width: 1px !important; }
+.role-card.active, .method-card.active { border-width: 2px !important; border-color: #d81b60 !important; }
+#sellerNoteBox { border-style: solid !important; border-width: 1px !important; }
+.brand-logo { background: none !important; -webkit-text-fill-color: #d81b60 !important; color: #d81b60 !important; font-weight: 700 !important; font-size: 21px !important; }
+.qty-btn { border-radius: 4px !important; }
+.alert-box { font-weight: 600 !important; }
+.auth-links a, .footer-links a { font-weight: 700 !important; }
+
     </style>
 </head>
 <body>
 
     <nav class="navbar">
-        <a href="buyer.html" class="brand-logo">🌸 PINKYMART</a>
+        <a href="buyer.html" class="brand-logo">PINKYMART</a>
         <div style="display:flex; gap:12px; align-items:center;">
             <a href="buyer.html" class="btn-back">← Tiếp tục mua hàng</a>
-            <span style="font-size:13px; font-weight:800;">👤 <span id="buyerName"></span></span>
+            <span style="font-size:13px; font-weight:800;"><span id="buyerName"></span></span>
         </div>
     </nav>
 
     <div class="container">
         <div class="cart-header-banner">
             <div>
-                <h1>🛒 GIỎ HÀNG ĐA GIAN HÀNG (SHOPPING CART)</h1>
-                <p>Hệ thống tự động gom sản phẩm, áp dụng ưu đãi Mua Chung & tách đơn theo từng Shop khi thanh toán</p>
+                <h1>GIỎ HÀNG ĐA GIAN HÀNG (SHOPPING CART)</h1>
+                <p>Đơn hàng được tách riêng theo từng shop khi thanh toán</p>
             </div>
             <a href="buyer.html" class="btn-back" style="background:white;">+ Chọn thêm sản phẩm</a>
         </div>
@@ -218,7 +297,7 @@
             <!-- BẢNG GIỎ HÀNG CHUẨN LAB 10 -->
             <div class="card-box">
                 <h3 class="card-title">
-                    <span>📋 Danh Sách Sản Phẩm Trong Giỏ</span>
+                    <span>Danh Sách Sản Phẩm Trong Giỏ</span>
                     <span id="shopSplitCount" class="shop-badge">0 Gian hàng</span>
                 </h3>
                 <table>
@@ -239,13 +318,13 @@
 
             <!-- CỘT TÍNH TIỀN & CHUYỂN SANG TRANG THANH TOÁN -->
             <div class="card-box">
-                <h3 class="card-title">💳 Tóm Tắt Đơn Hàng & Ưu Đãi</h3>
+                <h3 class="card-title">Tóm Tắt Đơn Hàng & Ưu Đãi</h3>
 
                 <div class="form-group">
                     <label>Chế độ mua hàng:</label>
                     <select id="buyingMode" class="form-control" onchange="recalculateSummary()">
                         <option value="Mua lẻ">Mua lẻ tiêu chuẩn (Nguyên giá)</option>
-                        <option value="Mua chung nhóm (-15%)">🔥 Mua chung nhóm (Giảm ngay 15%)</option>
+                        <option value="Mua chung nhóm (-15%)">Mua chung nhóm (Giảm ngay 15%)</option>
                     </select>
                 </div>
 
@@ -297,7 +376,7 @@
                 if (res.ok) {
                     const promos = await res.json();
                     document.getElementById('voucherSelect').innerHTML = `<option value="0">-- Không áp dụng Voucher --</option>` +
-                        promos.map(p => `<option value="${p.discountPercent}" data-code="${p.code}">🎟️ [${p.code}] ${p.title} (-${p.discountPercent}%)</option>`).join('');
+                        promos.map(p => `<option value="${p.discountPercent}" data-code="${p.code}">[${p.code}] ${p.title} (-${p.discountPercent}%)</option>`).join('');
                 }
             } catch (e) {}
         }
@@ -332,9 +411,9 @@
                         <td><img src="${img}" class="prod-img"></td>
                         <td>
                             <b style="color:#4a148c;">${item.name}</b>
-                            ${item.isBargained ? `<div style="font-size:11px; color:#2e7d32; font-weight:800;">🤝 Giá đã chốt mặc cả</div>` : ''}
+                            ${item.isBargained ? `<div style="font-size:11px; color:#2e7d32; font-weight:800;">Giá đã chốt mặc cả</div>` : ''}
                         </td>
-                        <td><span class="shop-badge">🏪 ${item.shopName || 'Gian hàng chung'}</span></td>
+                        <td><span class="shop-badge">${item.shopName || 'Gian hàng chung'}</span></td>
                         <td style="font-weight:700;">${Number(item.price).toLocaleString('vi-VN')} ₫</td>
                         <td>
                             <div class="qty-control">
@@ -345,7 +424,7 @@
                         </td>
                         <td style="color:#d81b60; font-weight:900;">${Number(sub).toLocaleString('vi-VN')} ₫</td>
                         <td>
-                            <button class="btn-remove" onclick="removeItem('${item.product_id}')">🗑️ Xóa</button>
+                            <button class="btn-remove" onclick="removeItem('${item.product_id}')">Xóa</button>
                         </td>
                     </tr>
                 `;

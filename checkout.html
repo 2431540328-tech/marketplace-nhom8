@@ -3,47 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thanh Toán Đơn Hàng (MoMo & VNPAYQR) - PinkyMart</title>
+    <title>Thanh Toán Đơn Hàng - PinkyMart</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background-color: #fff5f8; color: #4a148c; }
 
-        /* Navbar đồng bộ */
         .navbar {
-            background: rgba(255, 255, 255, 0.95);
+            background: #ffffff;
             padding: 14px 40px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid #f4acb7;
-            box-shadow: 0 4px 12px rgba(244, 172, 183, 0.2);
+            border-bottom: 1px solid #f4acb7;
         }
         .brand-logo {
             text-decoration: none;
-            font-size: 23px;
-            font-weight: 900;
-            background: linear-gradient(135deg, #d81b60, #8e24aa);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            font-size: 21px;
+            font-weight: 700;
+            color: #d81b60;
         }
         .btn-back {
-            background: #fff0f5;
+            background: #fff;
             color: #d81b60;
-            border: 2px solid #f4acb7;
-            padding: 8px 18px;
-            border-radius: 22px;
+            border: 1px solid #f4acb7;
+            padding: 8px 16px;
+            border-radius: 6px;
             text-decoration: none;
-            font-weight: 800;
+            font-weight: 600;
             font-size: 13.5px;
-            transition: 0.2s;
         }
         .btn-back:hover { background: #d81b60; color: white; border-color: #d81b60; }
 
-        .container { max-width: 1060px; margin: 28px auto; padding: 0 20px; }
+        .container { max-width: 1080px; margin: 28px auto; padding: 0 20px; }
 
         .checkout-grid {
             display: grid;
-            grid-template-columns: 1.15fr 1fr;
+            grid-template-columns: 1.2fr 1fr;
             gap: 24px;
             align-items: start;
         }
@@ -51,101 +46,113 @@
 
         .card-box {
             background: white;
-            border: 2px solid #f4acb7;
-            border-radius: 22px;
+            border: 1px solid #f4acb7;
+            border-radius: 8px;
             padding: 24px;
-            box-shadow: 0 6px 18px rgba(244, 172, 183, 0.16);
         }
         .card-title {
             color: #ad1457;
-            font-size: 18px;
-            font-weight: 900;
+            font-size: 16px;
+            font-weight: 700;
             margin-bottom: 18px;
-            border-bottom: 2px dashed #f4acb7;
+            border-bottom: 1px solid #f4acb7;
             padding-bottom: 10px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; font-size: 13px; font-weight: 800; color: #4a148c; margin-bottom: 6px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; color: #4a148c; margin-bottom: 6px; }
         .form-control {
             width: 100%;
-            padding: 11px 14px;
-            border-radius: 12px;
-            border: 1.5px solid #f4acb7;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid #f4acb7;
             outline: none;
             font-size: 14px;
             color: #4a148c;
             background: #fffdfd;
         }
-        .form-control:focus { border-color: #d81b60; background: white; }
+        .form-control:focus { border-color: #d81b60; background: #fff; }
 
-        /* 2 Thẻ chọn Phương thức Thanh toán: VNPAYQR & MoMo */
+        /* 3 Thẻ chọn Phương thức Thanh toán: COD, VNPAYQR, MoMo */
         .payment-methods {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
             margin-bottom: 18px;
         }
+        @media (max-width: 600px) { .payment-methods { grid-template-columns: 1fr; } }
+
         .method-card {
-            border: 2.5px solid #f8bbd0;
-            border-radius: 16px;
-            padding: 16px 12px;
+            border: 1px solid #f8bbd0;
+            border-radius: 6px;
+            padding: 14px 10px;
             text-align: center;
             cursor: pointer;
             background: #fffdfd;
-            transition: all 0.2s ease;
-            position: relative;
         }
-        .method-card:hover { transform: translateY(-2px); background: #fff0f5; }
+        .method-card:hover { background: #fff0f5; }
         .method-card.active {
-            border-color: #d81b60;
+            border: 2px solid #d81b60;
             background: #fce4ec;
-            box-shadow: 0 5px 14px rgba(216, 27, 96, 0.18);
         }
         .method-badge {
             display: inline-block;
-            padding: 4px 10px;
-            border-radius: 10px;
+            padding: 3px 8px;
+            border-radius: 4px;
             font-size: 11px;
-            font-weight: 900;
+            font-weight: 700;
             margin-bottom: 6px;
         }
+        .badge-cod { background: #dcfce7; color: #166534; }
         .badge-vnpay { background: #e0f2fe; color: #0369a1; }
         .badge-momo { background: #fce7f3; color: #be185d; }
-        .method-name { font-size: 15px; font-weight: 900; color: #4a148c; }
-        .method-desc { font-size: 11.5px; color: #6a1b9a; margin-top: 3px; font-weight: 600; }
+        .method-name { font-size: 14px; font-weight: 700; color: #4a148c; }
+        .method-desc { font-size: 11.5px; color: #6a1b9a; margin-top: 3px; }
 
-        /* Khung hiển thị QR Code trực quan */
+        /* Khung thông tin COD */
+        .cod-info-box {
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 18px;
+            font-size: 13.5px;
+            color: #166534;
+            line-height: 1.6;
+        }
+
+        /* Khung QR Code */
         .qr-preview-box {
-            background: linear-gradient(135deg, #fff0f5 0%, #f3e5f5 100%);
-            border: 2px dashed #d81b60;
-            border-radius: 18px;
+            background: #fff0f5;
+            border: 1px solid #d81b60;
+            border-radius: 6px;
             padding: 18px;
             text-align: center;
             margin-bottom: 18px;
+            display: none;
         }
         .qr-img {
             width: 175px;
             height: 175px;
             object-fit: contain;
             background: white;
-            padding: 10px;
-            border-radius: 14px;
-            border: 2px solid #f4acb7;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #f4acb7;
             margin: 10px auto;
             display: block;
         }
 
-        /* Danh sách sản phẩm bên phải */
+        /* Tóm tắt đơn hàng */
         .order-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 10px 0;
-            border-bottom: 1px dashed #f8bbd0;
+            border-bottom: 1px solid #f8bbd0;
             font-size: 13.5px;
         }
         .shop-pill {
@@ -153,15 +160,15 @@
             background: #f3e5f5;
             color: #6a1b9a;
             font-size: 11px;
-            font-weight: 800;
+            font-weight: 600;
             padding: 2px 8px;
-            border-radius: 8px;
+            border-radius: 4px;
             margin-top: 3px;
         }
         .total-box {
             background: #fff0f5;
-            border: 1.5px solid #f4acb7;
-            border-radius: 14px;
+            border: 1px solid #f4acb7;
+            border-radius: 6px;
             padding: 15px;
             margin-top: 16px;
         }
@@ -169,45 +176,44 @@
             display: flex;
             justify-content: space-between;
             font-size: 13.5px;
-            font-weight: 700;
+            font-weight: 600;
             margin-bottom: 8px;
         }
         .total-final {
             display: flex;
             justify-content: space-between;
-            font-size: 19px;
-            font-weight: 900;
+            font-size: 18px;
+            font-weight: 700;
             color: #d81b60;
             padding-top: 10px;
-            border-top: 2px dashed #f4acb7;
+            border-top: 1px solid #f4acb7;
         }
 
         .btn-confirm-pay {
             width: 100%;
-            padding: 14px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, #d81b60 0%, #8e24aa 100%);
+            padding: 13px;
+            border-radius: 6px;
+            background: #d81b60;
             color: white;
-            font-weight: 900;
-            font-size: 15.5px;
+            font-weight: 700;
+            font-size: 15px;
             border: none;
             cursor: pointer;
-            box-shadow: 0 6px 16px rgba(216, 27, 96, 0.3);
-            transition: 0.2s;
         }
-        .btn-confirm-pay:hover { transform: translateY(-2px); opacity: 0.95; }
+        .btn-confirm-pay:hover { background: #ad1457; }
 
         .btn-sandbox-link {
             width: 100%;
             margin-top: 10px;
             padding: 10px;
-            border-radius: 12px;
+            border-radius: 6px;
             background: white;
             color: #ad1457;
-            border: 1.5px solid #f4acb7;
-            font-weight: 800;
+            border: 1px solid #f4acb7;
+            font-weight: 600;
             font-size: 12.5px;
             cursor: pointer;
+            display: none;
         }
         .btn-sandbox-link:hover { background: #fff0f5; border-color: #d81b60; }
     </style>
@@ -215,18 +221,18 @@
 <body>
 
     <nav class="navbar">
-        <a href="buyer.html" class="brand-logo">🌸 PINKYMART</a>
+        <a href="buyer.html" class="brand-logo">PINKYMART</a>
         <a href="cart.html" class="btn-back">← Quay lại Giỏ hàng</a>
     </nav>
 
     <div class="container">
         <div class="checkout-grid">
 
-            <!-- CỘT TRÁI: THÔNG TIN NHẬN HÀNG & CHỌN PHƯƠNG THỨC (MOMO / VNPAYQR) -->
+            <!-- CỘT TRÁI: THÔNG TIN NHẬN HÀNG & PHƯƠNG THỨC THANH TOÁN -->
             <div class="card-box">
                 <h3 class="card-title">
-                    <span>💳 Phương Thức Thanh Toán</span>
-                    <span style="font-size:12px; color:#6a1b9a;">MoMo & VNPAYQR</span>
+                    <span>Thông Tin & Phương Thức Thanh Toán</span>
+                    <span style="font-size:12px; color:#6a1b9a;">COD • VNPAYQR • MoMo</span>
                 </h3>
 
                 <div class="form-group">
@@ -234,35 +240,49 @@
                     <input type="text" id="billAddress" class="form-control" value="Học Viện Hàng Không Việt Nam - TP. Hồ Chí Minh">
                 </div>
 
-                <label style="display:block; font-size:13px; font-weight:800; margin-bottom:8px;">
-                    Chọn 1 trong 2 phương thức thanh toán trực tuyến:
+                <label style="display:block; font-size:13px; font-weight:600; margin-bottom:8px;">
+                    Chọn phương thức thanh toán:
                 </label>
 
                 <div class="payment-methods">
-                    <!-- Option 1: VNPAYQR -->
-                    <div class="method-card active" id="cardVNPAYQR" onclick="selectPaymentMethod('VNPAYQR')">
-                        <span class="method-badge badge-vnpay">VNPAY-QR</span>
-                        <div class="method-name">📱 Cổng VNPAYQR</div>
-                        <div class="method-desc">Quét mã QR Ngân hàng / Ví VNPAY</div>
+                    <!-- Option 1: COD -->
+                    <div class="method-card active" id="cardCOD" onclick="selectPaymentMethod('COD')">
+                        <span class="method-badge badge-cod">Tiền mặt</span>
+                        <div class="method-name">Thanh toán COD</div>
+                        <div class="method-desc">Trả tiền khi nhận hàng</div>
                     </div>
 
-                    <!-- Option 2: MoMo -->
+                    <!-- Option 2: VNPAYQR -->
+                    <div class="method-card" id="cardVNPAYQR" onclick="selectPaymentMethod('VNPAYQR')">
+                        <span class="method-badge badge-vnpay">VNPAY-QR</span>
+                        <div class="method-name">Cổng VNPAYQR</div>
+                        <div class="method-desc">Quét mã QR Ngân hàng</div>
+                    </div>
+
+                    <!-- Option 3: MoMo -->
                     <div class="method-card" id="cardMOMO" onclick="selectPaymentMethod('MOMO')">
                         <span class="method-badge badge-momo">MoMo Wallet</span>
-                        <div class="method-name">🌸 Ví Điện Tử MoMo</div>
-                        <div class="method-desc">Siêu ứng dụng thanh toán MoMo</div>
+                        <div class="method-name">Ví MoMo</div>
+                        <div class="method-desc">Quét mã ví MoMo</div>
                     </div>
                 </div>
 
-                <input type="hidden" id="selectedMethod" value="VNPAYQR">
+                <input type="hidden" id="selectedMethod" value="COD">
 
-                <!-- Khung Mã QR Tự Động Theo Phương Thức & Số Tiền -->
-                <div class="qr-preview-box">
-                    <div style="font-weight:900; font-size:14.5px; color:#ad1457;" id="qrHeaderTitle">
-                        📱 MÃ QUÉT THANH TOÁN CỔNG VNPAY-QR
+                <!-- Khung thông tin COD -->
+                <div class="cod-info-box" id="codInfoBox">
+                    <b>Thanh toán khi nhận hàng (COD):</b><br>
+                    • Bạn chỉ thanh toán bằng tiền mặt cho shipper khi đã nhận và kiểm tra kiện hàng.<br>
+                    • Số tiền cần chuẩn bị: <b id="codAmountText" style="color:#d81b60;">0 ₫</b>
+                </div>
+
+                <!-- Khung Mã QR (Hiện khi chọn VNPAYQR hoặc MoMo) -->
+                <div class="qr-preview-box" id="qrPreviewBox">
+                    <div style="font-weight:700; font-size:14px; color:#ad1457;" id="qrHeaderTitle">
+                        MÃ QUÉT THANH TOÁN CỔNG VNPAY-QR
                     </div>
                     <img id="qrCodeImage" class="qr-img" src="" alt="QR Thanh Toán">
-                    <div style="font-size:13px; font-weight:800; color:#4a148c;">
+                    <div style="font-size:13px; font-weight:700; color:#4a148c;">
                         Số tiền: <span id="qrAmountText" style="color:#d81b60; font-size:16px;">0 ₫</span>
                     </div>
                     <div style="font-size:11.5px; color:#6a1b9a; margin-top:4px;" id="qrSubNote">
@@ -270,21 +290,21 @@
                     </div>
                 </div>
 
-                <!-- Nút xác nhận thanh toán chính -->
+                <!-- Nút xác nhận chính -->
                 <button class="btn-confirm-pay" id="btnMainPay" onclick="processPayment(true)">
-                    ✅ Xác Nhận Đã Quét Mã & Hoàn Tất Thanh Toán
+                    Đặt Hàng Ngay (Thanh Toán Khi Nhận Hàng)
                 </button>
 
-                <!-- Nút phụ mở cổng Sandbox VNPAY thực tế nếu thầy/cô muốn xem trang sandbox.vnpayment.vn -->
+                <!-- Nút mở cổng Sandbox VNPAY thực tế -->
                 <button class="btn-sandbox-link" id="btnSandboxRedirect" onclick="processPayment(false)">
-                    🌐 Hoặc mở trang Cổng VNPAY Sandbox thực tế (sandbox.vnpayment.vn) →
+                    Hoặc mở trang Cổng VNPAY Sandbox thực tế (sandbox.vnpayment.vn) →
                 </button>
             </div>
 
-            <!-- CỘT PHẢI: TÓM TẮT ĐƠN HÀNG & TÁCH SHOP -->
+            <!-- CỘT PHẢI: TÓM TẮT ĐƠN HÀNG -->
             <div class="card-box">
                 <h3 class="card-title">
-                    <span>📦 Đơn Hàng Của Bạn</span>
+                    <span>Đơn Hàng Của Bạn</span>
                     <span id="shopCountBadge" class="shop-pill">Tự tách đơn theo Shop</span>
                 </h3>
 
@@ -320,20 +340,37 @@
 
         function selectPaymentMethod(method) {
             document.getElementById('selectedMethod').value = method;
+            document.getElementById('cardCOD').classList.toggle('active', method === 'COD');
             document.getElementById('cardVNPAYQR').classList.toggle('active', method === 'VNPAYQR');
             document.getElementById('cardMOMO').classList.toggle('active', method === 'MOMO');
 
+            const codBox = document.getElementById('codInfoBox');
+            const qrBox = document.getElementById('qrPreviewBox');
+            const btnMain = document.getElementById('btnMainPay');
             const btnSandbox = document.getElementById('btnSandboxRedirect');
-            if (method === 'VNPAYQR') {
-                document.getElementById('qrHeaderTitle').innerText = '📱 MÃ QUÉT THANH TOÁN CỔNG VNPAY-QR';
-                document.getElementById('qrSubNote').innerText = 'Chuẩn đặc tả VNPAY v2.1.0 (vnp_BankCode = VNPAYQR)';
-                btnSandbox.style.display = 'block';
-            } else {
-                document.getElementById('qrHeaderTitle').innerText = '🌸 MÃ QUÉT THANH TOÁN VÍ ĐIỆN TỬ MOMO';
-                document.getElementById('qrSubNote').innerText = 'Quét bằng ứng dụng MoMo để thanh toán tức thì';
+
+            if (method === 'COD') {
+                codBox.style.display = 'block';
+                qrBox.style.display = 'none';
                 btnSandbox.style.display = 'none';
+                btnMain.innerText = 'Đặt Hàng Ngay (Thanh Toán Khi Nhận Hàng)';
+            } else if (method === 'VNPAYQR') {
+                codBox.style.display = 'none';
+                qrBox.style.display = 'block';
+                btnSandbox.style.display = 'block';
+                document.getElementById('qrHeaderTitle').innerText = 'MÃ QUÉT THANH TOÁN CỔNG VNPAY-QR';
+                document.getElementById('qrSubNote').innerText = 'Chuẩn đặc tả VNPAY v2.1.0 (vnp_BankCode = VNPAYQR)';
+                btnMain.innerText = 'Xác Nhận Đã Quét Mã & Hoàn Tất Thanh Toán';
+                updateQrImage();
+            } else {
+                codBox.style.display = 'none';
+                qrBox.style.display = 'block';
+                btnSandbox.style.display = 'none';
+                document.getElementById('qrHeaderTitle').innerText = 'MÃ QUÉT THANH TOÁN VÍ ĐIỆN TỬ MOMO';
+                document.getElementById('qrSubNote').innerText = 'Quét bằng ứng dụng MoMo để thanh toán tức thì';
+                btnMain.innerText = 'Xác Nhận Đã Quét Mã & Hoàn Tất Thanh Toán';
+                updateQrImage();
             }
-            updateQrImage();
         }
 
         function updateQrImage() {
@@ -345,7 +382,6 @@
         }
 
         async function initCheckout() {
-            // Lấy thông tin địa chỉ của Buyer
             try {
                 const meRes = await Auth.apiFetch(`${API_BASE}/auth/me`);
                 if (meRes.ok) {
@@ -356,13 +392,11 @@
                 }
             } catch (e) {}
 
-            // Đọc thông tin ưu đãi từ trang Giỏ hàng truyền sang
             try {
                 const saved = JSON.parse(localStorage.getItem('mkt_checkout_meta') || 'null');
                 if (saved) checkoutMeta = saved;
             } catch (e) {}
 
-            // Tải giỏ hàng từ Backend
             const res = await Auth.apiFetch(`${API_BASE}/cart`);
             const cart = await res.json();
             cartItems = cart.items || [];
@@ -372,10 +406,11 @@
                 listEl.innerHTML = `
                     <div style="text-align:center; padding:25px 10px; color:#888;">
                         <p style="margin-bottom:10px;">Giỏ hàng của bạn đang trống!</p>
-                        <a href="buyer.html" class="btn-back" style="display:inline-block;">🛍️ Chọn sản phẩm ngay</a>
+                        <a href="buyer.html" class="btn-back" style="display:inline-block;">Chọn sản phẩm ngay</a>
                     </div>
                 `;
                 finalPayAmount = 0;
+                document.getElementById('codAmountText').innerText = '0 ₫';
                 updateQrImage();
                 return;
             }
@@ -391,10 +426,10 @@
             listEl.innerHTML = cartItems.map(item => `
                 <div class="order-item">
                     <div>
-                        <b style="color:#4a148c;">${item.name}</b> <span style="color:#d81b60; font-weight:800;">x${item.quantity}</span>
-                        <div><span class="shop-pill">🏪 ${item.shopName || 'Gian hàng chung'}</span></div>
+                        <b style="color:#4a148c;">${item.name}</b> <span style="color:#d81b60; font-weight:700;">x${item.quantity}</span>
+                        <div><span class="shop-pill">${item.shopName || 'Gian hàng chung'}</span></div>
                     </div>
-                    <div style="font-weight:900; color:#d81b60;">
+                    <div style="font-weight:700; color:#d81b60;">
                         ${Number(item.price * item.quantity).toLocaleString('vi-VN')} ₫
                     </div>
                 </div>
@@ -403,6 +438,7 @@
             document.getElementById('summaryMode').innerText = checkoutMeta.buyingMode;
             document.getElementById('summaryVoucher').innerText = checkoutMeta.voucherDiscount > 0 ? `-${checkoutMeta.voucherDiscount}%` : 'Không dùng';
             document.getElementById('summaryTotal').innerText = finalPayAmount.toLocaleString('vi-VN') + ' ₫';
+            document.getElementById('codAmountText').innerText = finalPayAmount.toLocaleString('vi-VN') + ' ₫';
 
             updateQrImage();
         }
@@ -412,9 +448,29 @@
                 return alert('Giỏ hàng đang trống! Hãy thêm sản phẩm trước khi thanh toán.');
             }
 
+            const address = document.getElementById('billAddress').value.trim();
+            if (!address) return alert('Vui lòng nhập địa chỉ giao hàng!');
+
             const method = document.getElementById('selectedMethod').value;
 
-            // Trường hợp 1: Thanh toán qua Ví điện tử MoMo
+            // Trường hợp 1: Thanh toán khi nhận hàng (COD)
+            if (method === 'COD') {
+                const res = await Auth.apiFetch(`${API_BASE}/orders/checkout`, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        paymentMethod: 'Thanh toán khi nhận hàng (COD)',
+                        buyingMode: checkoutMeta.buyingMode
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) return alert('Lỗi đặt hàng COD: ' + (data.error || 'Vui lòng thử lại'));
+
+                localStorage.removeItem('mkt_checkout_meta');
+                window.location.href = `vnpay_return.html?vnp_ResponseCode=00&vnp_TxnRef=COD_${Date.now()}&vnp_Amount=${finalPayAmount * 100}&vnp_BankCode=COD&vnp_OrderInfo=Dat+hang+thanh+toan+khi+nhan+hang+(COD)`;
+                return;
+            }
+
+            // Trường hợp 2: Thanh toán qua Ví điện tử MoMo
             if (method === 'MOMO') {
                 const res = await Auth.apiFetch(`${API_BASE}/orders/checkout`, {
                     method: 'POST',
@@ -431,7 +487,7 @@
                 return;
             }
 
-            // Trường hợp 2: Thanh toán qua VNPAYQR (Gọi đúng API /api/orders/create_payment_url của Lab 10)
+            // Trường hợp 3: Thanh toán qua VNPAYQR
             const res = await Auth.apiFetch(`${API_BASE}/orders/create_payment_url`, {
                 method: 'POST',
                 body: JSON.stringify({

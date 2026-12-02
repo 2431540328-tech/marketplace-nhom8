@@ -262,6 +262,56 @@
             font-weight: 700;
             margin-top: 30px;
         }
+    
+/* ===== Giữ tông hồng, bỏ các chi tiết hoa mỹ ===== */
+* { box-shadow: none !important; text-shadow: none !important; }
+*:not(img):not(input[type=checkbox]) { border-radius: 6px !important; }
+*:hover { transform: none !important; }
+.tab-view.active, .tab-panel.active, .modal-box { animation: none !important; }
+
+.navbar { backdrop-filter: none !important; background: #fff !important; border-bottom-width: 1px !important; }
+.brand-logo span { background: none !important; -webkit-text-fill-color: #d81b60 !important; color: #d81b60 !important; font-size: 21px !important; font-weight: 700 !important; }
+.nav-tab-btn { border-width: 1px !important; font-weight: 600 !important; }
+.btn-cart-top, .btn-register { background: #d81b60 !important; font-weight: 600 !important; }
+.btn-cart-top:hover, .btn-register:hover { background: #ad1457 !important; opacity: 1 !important; }
+.btn-login { border-width: 1px !important; font-weight: 600 !important; }
+.btn-nav, .btn-card, .btn, .btn-logout, .user-chip { font-weight: 600 !important; border-width: 1px; }
+
+.hero-banner { background: #fbe0e7 !important; border: 1px solid #f4acb7 !important; color: #4a148c !important; }
+.hero-title { font-size: 26px !important; font-weight: 700 !important; }
+.hero-sub { font-weight: 500 !important; }
+.hero-badge { background: #fff !important; border: 1px solid #f4acb7 !important; font-weight: 600 !important; }
+.hero-promo-box { background: #fff !important; border: 1px solid #f4acb7 !important; }
+
+.section-title { font-size: 17px !important; font-weight: 700 !important; }
+.cat-card, .filter-bar, .card-box, .stat-card, .product-card, .chat-container, .chat-messages { border-width: 1px !important; }
+.card-title { font-size: 15px !important; font-weight: 700 !important; border-bottom: 1px solid #f4acb7 !important; }
+.stat-card .value { font-weight: 700 !important; }
+.stat-card h3, th, .form-group label { font-weight: 600 !important; }
+.form-control { border-width: 1px !important; }
+th { border-bottom-width: 1px !important; }
+.badge, .shop-tag, .badge-stock, .badge-sale { font-weight: 600 !important; }
+
+/* Sidebar admin / seller: hồng phẳng, bỏ gradient */
+.sidebar { background: #f9d1da !important; border-right: 1px solid #f4acb7 !important; }
+.sidebar-header, .sidebar-footer { border-color: #f4acb7 !important; border-style: solid !important; border-width: 0 0 1px 0 !important; }
+.sidebar-footer { border-width: 1px 0 0 0 !important; background: transparent !important; }
+.sidebar-header h2 { font-size: 17px !important; font-weight: 700 !important; }
+.sidebar-header p, .shop-badge-header { background: #fff !important; font-weight: 500 !important; }
+.menu-item { background: transparent !important; border: 0 !important; border-left: 3px solid transparent !important; font-weight: 500 !important; }
+.menu-item:hover { background: rgba(255,255,255,.6) !important; }
+.menu-item.active { background: #fff !important; border-left-color: #d81b60 !important; font-weight: 600 !important; }
+.topbar { background: #fff !important; border-bottom-width: 1px !important; }
+.topbar h1, .topbar-title h1 { font-size: 17px !important; font-weight: 700 !important; }
+
+.bar-fill { background: #d81b60 !important; }
+.chart-bars { border-bottom-width: 1px !important; }
+
+.modal-overlay { backdrop-filter: none !important; }
+.modal-box, .modal-card { border-width: 1px !important; }
+.shipping-label-box { border-width: 1px !important; }
+.footer { border-top-width: 1px !important; font-weight: 500 !important; }
+
     </style>
 </head>
 <body>
@@ -269,7 +319,7 @@
     <!-- THANH ĐIỀU HƯỚNG KHÁCH VÃNG LAI / ĐÃ ĐĂNG NHẬP -->
     <nav class="navbar">
         <a href="index.html" class="brand-logo">
-            <span id="navLogo">🌸 PINKYMART</span>
+            <span id="navLogo">PINKYMART</span>
         </a>
 
         <!-- Khi chưa đăng nhập -->
@@ -284,7 +334,7 @@
             <span style="font-size:13.5px; font-weight:800; color:#4a148c;">
                 Xin chào, <span id="loggedName" style="color:#d81b60;"></span> (<span id="loggedRole"></span>)
             </span>
-            <a href="#" id="btnGoDashboard" class="btn-nav btn-register">🚀 Vào Trang Quản Lý / Mua Sắm</a>
+            <a href="#" id="btnGoDashboard" class="btn-nav btn-register">Vào Trang Quản Lý / Mua Sắm</a>
             <button class="btn-nav btn-login" onclick="Auth.logout()">Đăng Xuất</button>
         </div>
     </nav>
@@ -294,13 +344,13 @@
         <div class="hero-banner">
             <div>
                 <div class="hero-badges">
-                    <span class="hero-badge">🤝 Mặc Cả Giá Trực Tiếp Với Shop</span>
-                    <span class="hero-badge">🔥 Mua Chung Nhóm Giảm 15%</span>
-                    <span class="hero-badge">🛡️ Bảo Vệ Người Mua 100%</span>
+                    <span class="hero-badge">Trả giá trực tiếp với shop</span>
+                    <span class="hero-badge">Mua chung theo nhóm</span>
+                    <span class="hero-badge">Hỗ trợ đổi trả</span>
                 </div>
-                <h1 class="hero-title" id="heroBannerTitle">SÀN THƯƠNG MẠI ĐIỆN TỬ ĐA NGƯỜI BÁN HỒNG PHẤN</h1>
+                <h1 class="hero-title" id="heroBannerTitle">Sàn thương mại điện tử đa người bán</h1>
                 <p class="hero-sub">
-                    Khám phá hàng ngàn sản phẩm từ các Gian hàng uy tín. Tự do trả giá trực tuyến, gom đơn mua chung và tự động tách đơn minh bạch theo từng Shop!
+                    Sản phẩm từ nhiều gian hàng. Có thể trả giá trực tiếp với shop, mua chung theo nhóm, đơn hàng được tách riêng theo từng shop.
                 </p>
                 <div style="display:flex; gap:12px; flex-wrap:wrap;">
                     <a href="register.html" class="btn-nav btn-register" style="padding:12px 26px; font-size:15px;">
@@ -313,8 +363,8 @@
             </div>
 
             <div class="hero-promo-box">
-                <h3 style="color:#ad1457; font-size:16px; font-weight:900; margin-bottom:10px; border-bottom:2px dashed #f4acb7; padding-bottom:8px;">
-                    🎉 Voucher & Sự Kiện Sàn Đang Diễn Ra
+                <h3 style="color:#ad1457; font-size:16px; font-weight:900; margin-bottom:10px; border-bottom:2px solid #f4acb7; padding-bottom:8px;">
+                    Voucher & Sự Kiện Sàn Đang Diễn Ra
                 </h3>
                 <div id="guestPromoList" style="font-size:13px; display:flex; flex-direction:column; gap:8px;"></div>
             </div>
@@ -322,19 +372,19 @@
 
         <!-- DANH MỤC NGÀNH HÀNG -->
         <div class="section-title">
-            <span>📑 Danh Mục Ngành Hàng Nổi Bật</span>
+            <span>Danh Mục Ngành Hàng Nổi Bật</span>
             <span style="font-size:13px; color:#6a1b9a; cursor:pointer;" onclick="selectCategoryPill('all')">Xem tất cả danh mục</span>
         </div>
         <div class="category-row" id="guestCategoryRow"></div>
 
         <!-- BỘ LỌC TÌM KIẾM -->
         <div class="filter-bar">
-            <input type="text" id="searchInput" class="form-control" placeholder="🔍 Tìm kiếm sản phẩm, thương hiệu..." oninput="loadGuestProducts()" style="flex:2; min-width:200px;">
+            <input type="text" id="searchInput" class="form-control" placeholder="Tìm kiếm sản phẩm, thương hiệu..." oninput="loadGuestProducts()" style="flex:2; min-width:200px;">
             <select id="shopFilter" class="form-control" onchange="loadGuestProducts()" style="flex:1; min-width:160px;">
-                <option value="all">🏪 Tất cả Gian hàng</option>
+                <option value="all">Tất cả Gian hàng</option>
             </select>
             <select id="categoryFilter" class="form-control" onchange="loadGuestProducts()" style="flex:1; min-width:150px;">
-                <option value="all">📑 Tất cả Danh mục</option>
+                <option value="all">Tất cả Danh mục</option>
             </select>
             <select id="sortPrice" class="form-control" onchange="loadGuestProducts()" style="flex:1; min-width:150px;">
                 <option value="default">Sắp xếp theo giá</option>
@@ -345,8 +395,8 @@
 
         <!-- DANH SÁCH SẢN PHẨM -->
         <div class="section-title">
-            <span>✨ Sản Phẩm Đang Bán Trên Sàn</span>
-            <span style="font-size:13px; color:#8e24aa;">💡 Đăng nhập để Thêm vào giỏ hàng hoặc Trả giá trực tiếp với Chủ Shop!</span>
+            <span>Sản Phẩm Đang Bán Trên Sàn</span>
+            <span style="font-size:13px; color:#8e24aa;">Đăng nhập để thêm vào giỏ hàng hoặc trả giá với shop.</span>
         </div>
         <div class="product-grid" id="guestProductGrid"></div>
     </div>
@@ -354,16 +404,16 @@
     <!-- MODAL YÊU CẦU ĐĂNG NHẬP KHI KHÁCH BẤM MUA / TRẢ GIÁ -->
     <div class="modal-overlay" id="authPromptModal">
         <div class="modal-box">
-            <div style="font-size:44px; margin-bottom:10px;">🌸</div>
+            <div style="font-size:44px; margin-bottom:10px;"></div>
             <h3 style="color:#ad1457; font-size:20px; font-weight:900; margin-bottom:8px;" id="modalActionTitle">
                 Vui Lòng Đăng Nhập
             </h3>
             <p style="font-size:14px; color:#6a1b9a; margin-bottom:22px; line-height:1.5;" id="modalActionDesc">
-                Bạn cần đăng nhập tài khoản Người Mua để thêm sản phẩm vào giỏ hàng, mặc cả giá hoặc nhắn tin với Shop!
+                Bạn cần đăng nhập tài khoản người mua để thêm vào giỏ hàng, trả giá hoặc nhắn tin với shop.
             </p>
             <div style="display:flex; gap:12px; justify-content:center;">
-                <a href="login.html" class="btn-nav btn-register" style="flex:1; justify-content:center;">🔑 Đăng Nhập Ngay</a>
-                <a href="register.html" class="btn-nav btn-login" style="flex:1; justify-content:center;">✨ Đăng Ký Mới</a>
+                <a href="login.html" class="btn-nav btn-register" style="flex:1; justify-content:center;">Đăng Nhập Ngay</a>
+                <a href="register.html" class="btn-nav btn-login" style="flex:1; justify-content:center;">Đăng Ký Mới</a>
             </div>
             <button onclick="closeAuthModal()" style="margin-top:16px; background:none; border:none; color:#888; font-size:13px; cursor:pointer; font-weight:700;">
                 Đóng lại, tiếp tục xem hàng
@@ -372,7 +422,7 @@
     </div>
 
     <div class="footer">
-        🌸 Sàn Thương Mại Điện Tử Đa Người Bán PinkyMart - Đồ Án Nhóm 08 • Tích Hợp Mặc Cả Trực Tuyến & Phân Quyền RBAC
+        Sàn Thương Mại Điện Tử Đa Người Bán PinkyMart - Đồ án nhóm 08
     </div>
 
     <script src="auth.js"></script>
@@ -405,12 +455,11 @@
                 if (catRes.ok) {
                     const data = await catRes.json();
                     const cats = data.category || [];
-                    document.getElementById('categoryFilter').innerHTML = `<option value="all">📑 Tất cả Danh mục</option>` +
+                    document.getElementById('categoryFilter').innerHTML = `<option value="all">Tất cả Danh mục</option>` +
                         cats.map(c => `<option value="${c.name}">${c.name} (${c.items})</option>`).join('');
 
                     document.getElementById('guestCategoryRow').innerHTML = cats.map(c => `
                         <div class="cat-card" onclick="selectCategoryPill('${c.name}')">
-                            <img src="${c.icon || 'https://cdn-icons-png.flaticon.com/512/3502/3502601.png'}">
                             <div>
                                 <div style="font-weight:800; font-size:14px; color:#4a148c;">${c.name}</div>
                                 <div style="font-size:11.5px; color:#ad1457; font-weight:700;">${c.items} sản phẩm</div>
@@ -421,8 +470,8 @@
 
                 if (shopRes.ok) {
                     const shops = (await shopRes.json()).filter(s => s.status === 'Active');
-                    document.getElementById('shopFilter').innerHTML = `<option value="all">🏪 Tất cả Gian hàng (${shops.length})</option>` +
-                        shops.map(s => `<option value="${s.shop_name}">🏪 ${s.shop_name}</option>`).join('');
+                    document.getElementById('shopFilter').innerHTML = `<option value="all">Tất cả Gian hàng (${shops.length})</option>` +
+                        shops.map(s => `<option value="${s.shop_name}">${s.shop_name}</option>`).join('');
                 }
 
                 if (promoRes.ok) {
@@ -472,14 +521,14 @@
                     const out = p.quantity <= 0;
                     return `
                         <div class="product-card">
-                            ${p.flashSaleDiscount > 0 ? `<span class="badge-sale">⚡ -${p.flashSaleDiscount}%</span>` : ''}
+                            ${p.flashSaleDiscount > 0 ? `<span class="badge-sale">-${p.flashSaleDiscount}%</span>` : ''}
                             <span class="badge-stock">${out ? 'Hết hàng' : `Kho: ${p.quantity}`}</span>
                             <div>
                                 <img src="${img}" class="product-img" alt="${p.productName}">
-                                <span class="shop-tag">🏪 ${p.shopName}</span>
+                                <span class="shop-tag">${p.shopName}</span>
                                 <h4 style="color:#4a148c; font-size:15px; margin-bottom:5px;">${p.productName}</h4>
                                 <div style="font-size:12px; color:#f59e0b; font-weight:700; margin-bottom:8px;">
-                                    ⭐ ${p.rating || 4.8}/5 (${p.reviewCount || 0} đánh giá)
+                                    ${p.rating || 4.8}/5 (${p.reviewCount || 0} đánh giá)
                                 </div>
                             </div>
                             <div>
@@ -508,7 +557,7 @@
                 return;
             }
             document.getElementById('modalActionTitle').innerText = `Đăng Nhập Để ${actionName}`;
-            document.getElementById('modalActionDesc').innerHTML = `Bạn đang chọn sản phẩm <b>"${productName}"</b>.<br>Hãy đăng nhập hoặc tạo tài khoản miễn phí chỉ trong 10 giây để mua sắm, mặc cả giá và nhận Voucher giảm 15%!`;
+            document.getElementById('modalActionDesc').innerHTML = `Bạn đang chọn sản phẩm <b>"${productName}"</b>.<br>Hãy đăng nhập hoặc tạo tài khoản để mua hàng và trả giá với shop.`;
             document.getElementById('authPromptModal').style.display = 'flex';
         }
 

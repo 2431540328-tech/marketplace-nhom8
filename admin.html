@@ -22,7 +22,7 @@
         .sidebar-header {
             padding: 22px 18px;
             text-align: center;
-            border-bottom: 2px dashed rgba(255, 255, 255, 0.55);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.55);
         }
         .sidebar-header h2 {
             font-size: 20px;
@@ -70,7 +70,7 @@
         }
         .sidebar-footer {
             padding: 16px;
-            border-top: 2px dashed rgba(255, 255, 255, 0.55);
+            border-top: 2px solid rgba(255, 255, 255, 0.55);
             background: rgba(255, 255, 255, 0.22);
             text-align: center;
         }
@@ -140,7 +140,7 @@
             font-size: 17px;
             font-weight: 800;
             margin-bottom: 16px;
-            border-bottom: 2px dashed #f4acb7;
+            border-bottom: 2px solid #f4acb7;
             padding-bottom: 10px;
             display: flex;
             justify-content: space-between;
@@ -220,6 +220,56 @@
             background: linear-gradient(180deg, #ad1457 0%, #f4acb7 100%);
             border-radius: 10px 10px 0 0;
         }
+    
+/* ===== Giữ tông hồng, bỏ các chi tiết hoa mỹ ===== */
+* { box-shadow: none !important; text-shadow: none !important; }
+*:not(img):not(input[type=checkbox]) { border-radius: 6px !important; }
+*:hover { transform: none !important; }
+.tab-view.active, .tab-panel.active, .modal-box { animation: none !important; }
+
+.navbar { backdrop-filter: none !important; background: #fff !important; border-bottom-width: 1px !important; }
+.brand-logo span { background: none !important; -webkit-text-fill-color: #d81b60 !important; color: #d81b60 !important; font-size: 21px !important; font-weight: 700 !important; }
+.nav-tab-btn { border-width: 1px !important; font-weight: 600 !important; }
+.btn-cart-top, .btn-register { background: #d81b60 !important; font-weight: 600 !important; }
+.btn-cart-top:hover, .btn-register:hover { background: #ad1457 !important; opacity: 1 !important; }
+.btn-login { border-width: 1px !important; font-weight: 600 !important; }
+.btn-nav, .btn-card, .btn, .btn-logout, .user-chip { font-weight: 600 !important; border-width: 1px; }
+
+.hero-banner { background: #fbe0e7 !important; border: 1px solid #f4acb7 !important; color: #4a148c !important; }
+.hero-title { font-size: 26px !important; font-weight: 700 !important; }
+.hero-sub { font-weight: 500 !important; }
+.hero-badge { background: #fff !important; border: 1px solid #f4acb7 !important; font-weight: 600 !important; }
+.hero-promo-box { background: #fff !important; border: 1px solid #f4acb7 !important; }
+
+.section-title { font-size: 17px !important; font-weight: 700 !important; }
+.cat-card, .filter-bar, .card-box, .stat-card, .product-card, .chat-container, .chat-messages { border-width: 1px !important; }
+.card-title { font-size: 15px !important; font-weight: 700 !important; border-bottom: 1px solid #f4acb7 !important; }
+.stat-card .value { font-weight: 700 !important; }
+.stat-card h3, th, .form-group label { font-weight: 600 !important; }
+.form-control { border-width: 1px !important; }
+th { border-bottom-width: 1px !important; }
+.badge, .shop-tag, .badge-stock, .badge-sale { font-weight: 600 !important; }
+
+/* Sidebar admin / seller: hồng phẳng, bỏ gradient */
+.sidebar { background: #f9d1da !important; border-right: 1px solid #f4acb7 !important; }
+.sidebar-header, .sidebar-footer { border-color: #f4acb7 !important; border-style: solid !important; border-width: 0 0 1px 0 !important; }
+.sidebar-footer { border-width: 1px 0 0 0 !important; background: transparent !important; }
+.sidebar-header h2 { font-size: 17px !important; font-weight: 700 !important; }
+.sidebar-header p, .shop-badge-header { background: #fff !important; font-weight: 500 !important; }
+.menu-item { background: transparent !important; border: 0 !important; border-left: 3px solid transparent !important; font-weight: 500 !important; }
+.menu-item:hover { background: rgba(255,255,255,.6) !important; }
+.menu-item.active { background: #fff !important; border-left-color: #d81b60 !important; font-weight: 600 !important; }
+.topbar { background: #fff !important; border-bottom-width: 1px !important; }
+.topbar h1, .topbar-title h1 { font-size: 17px !important; font-weight: 700 !important; }
+
+.bar-fill { background: #d81b60 !important; }
+.chart-bars { border-bottom-width: 1px !important; }
+
+.modal-overlay { backdrop-filter: none !important; }
+.modal-box, .modal-card { border-width: 1px !important; }
+.shipping-label-box { border-width: 1px !important; }
+.footer { border-top-width: 1px !important; font-weight: 500 !important; }
+
     </style>
 </head>
 <body>
@@ -385,13 +435,13 @@
                             <input type="number" id="catCommission" class="form-control" value="5" min="1" max="30">
                         </div>
                         <div style="display:flex; gap:10px;">
-                            <button class="btn btn-pink" onclick="saveCategory()">💾 Lưu Danh Mục</button>
+                            <button class="btn btn-pink" onclick="saveCategory()">Lưu Danh Mục</button>
                             <button class="btn btn-danger" id="btnCancelCat" style="display:none;" onclick="resetCatForm()">Hủy</button>
                         </div>
                     </div>
 
                     <div class="card-box">
-                        <h3 class="card-title">📚 Danh Sách Danh Mục Toàn Sàn Hiện Có</h3>
+                        <h3 class="card-title">Danh Sách Danh Mục Toàn Sàn Hiện Có</h3>
                         <table>
                             <thead>
                                 <tr>
@@ -506,7 +556,7 @@
             <div id="tab-marketing" class="tab-panel">
                 <div class="grid-2">
                     <div class="card-box">
-                        <h3 class="card-title">🎉 Tạo Mã Voucher Sàn & Chiến Dịch Sale Lớn</h3>
+                        <h3 class="card-title">Tạo Mã Voucher Sàn & Chiến Dịch Sale Lớn</h3>
                         <div class="form-group">
                             <label>Tên Chiến Dịch / Chương Trình (VD: Black Friday, Siêu Sale 11/11)</label>
                             <input type="text" id="promoTitle" class="form-control" placeholder="VD: Đại Tiệc Hồng Phấn 12/12">
@@ -522,15 +572,15 @@
                         <div class="form-group">
                             <label>Loại Chương Trình</label>
                             <select id="promoType" class="form-control">
-                                <option value="Platform_Campaign">🔥 Chiến dịch Mega Sale lớn toàn sàn</option>
-                                <option value="Platform_Voucher">🎟️ Mã Voucher giảm giá toàn sàn</option>
+                                <option value="Platform_Campaign">Chiến dịch Mega Sale lớn toàn sàn</option>
+                                <option value="Platform_Voucher">Mã Voucher giảm giá toàn sàn</option>
                             </select>
                         </div>
-                        <button class="btn btn-pink" onclick="createPlatformPromo()">🚀 Phát Hành Chiến Dịch Toàn Sàn</button>
+                        <button class="btn btn-pink" onclick="createPlatformPromo()">Phát Hành Chiến Dịch Toàn Sàn</button>
                     </div>
 
                     <div class="card-box">
-                        <h3 class="card-title">📋 Các Chiến Dịch & Mã Giảm Giá Đang Hoạt Động</h3>
+                        <h3 class="card-title">Các Chiến Dịch & Mã Giảm Giá Đang Hoạt Động</h3>
                         <table>
                             <thead>
                                 <tr>
@@ -552,7 +602,7 @@
                  ========================================== -->
             <div id="tab-settings" class="tab-panel">
                 <div class="card-box" style="max-width: 720px;">
-                    <h3 class="card-title">⚙️ Cấu Hình Logo, Giao Diện Trang Chủ & Cổng Thanh Toán</h3>
+                    <h3 class="card-title">Cấu Hình Logo, Giao Diện Trang Chủ & Cổng Thanh Toán</h3>
                     <div class="form-group">
                         <label>Tên Hệ Thống Sàn TMĐT</label>
                         <input type="text" id="sysPlatformName" class="form-control">
@@ -572,13 +622,13 @@
                     <div class="form-group">
                         <label>Cài Đặt Cổng Thanh Toán Cho Phép Trên Sàn</label>
                         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:8px; font-size:13.5px; font-weight:700;">
-                            <label><input type="checkbox" id="gwCod" checked> 💵 Thanh toán khi nhận hàng (COD)</label>
-                            <label><input type="checkbox" id="gwMomo" checked> 🌸 Ví điện tử MoMo</label>
-                            <label><input type="checkbox" id="gwVnpay" checked> 🏦 Cổng VNPAY / ATM Nội địa</label>
-                            <label><input type="checkbox" id="gwVisa" checked> 💳 Thẻ Quốc tế Visa / Mastercard</label>
+                            <label><input type="checkbox" id="gwCod" checked> Thanh toán khi nhận hàng (COD)</label>
+                            <label><input type="checkbox" id="gwMomo" checked> Ví điện tử MoMo</label>
+                            <label><input type="checkbox" id="gwVnpay" checked> Cổng VNPAY / ATM Nội địa</label>
+                            <label><input type="checkbox" id="gwVisa" checked> Thẻ Quốc tế Visa / Mastercard</label>
                         </div>
                     </div>
-                    <button class="btn btn-pink" style="padding:11px 22px;" onclick="saveSystemSettings()">💾 Lưu Cấu Hình Hệ Thống</button>
+                    <button class="btn btn-pink" style="padding:11px 22px;" onclick="saveSystemSettings()">Lưu Cấu Hình Hệ Thống</button>
                 </div>
             </div>
 
@@ -638,7 +688,7 @@
             document.getElementById('topShopsTable').innerHTML = topShops.map((s, idx) => `
                 <tr>
                     <td><span class="badge badge-purple">#${idx + 1}</span></td>
-                    <td><b>🏪 ${s.shopName}</b></td>
+                    <td><b>${s.shopName}</b></td>
                     <td>${s.ordersCount} đơn</td>
                     <td style="color:#d81b60; font-weight:800;">${Number(s.gmv).toLocaleString('vi-VN')}đ</td>
                     <td style="color:#6a1b9a; font-weight:800;">+${Number(s.platformFee).toLocaleString('vi-VN')}đ</td>
@@ -651,7 +701,7 @@
             if (recBody) {
                 recBody.innerHTML = topShops.map(s => `
                     <tr>
-                        <td><b>🏪 ${s.shopName}</b></td>
+                        <td><b>${s.shopName}</b></td>
                         <td style="font-weight:800;">${Number(s.gmv).toLocaleString('vi-VN')}đ</td>
                         <td style="color:#8e24aa; font-weight:800;">+${Number(s.platformFee).toLocaleString('vi-VN')}đ</td>
                         <td style="color:#2e7d32; font-weight:900;">${Number(s.sellerNet).toLocaleString('vi-VN')}đ</td>
@@ -676,8 +726,8 @@
                         <td><span class="badge ${stBadge}">${u.status || 'Active'}</span></td>
                         <td>
                             ${u.role !== 'Admin' ? `
-                                ${u.status === 'Pending_KYC' ? `<button class="btn btn-green" onclick="changeUserStatus('${u._id}', 'Active')">✅ Duyệt KYC Seller</button>` : ''}
-                                ${u.status !== 'Banned' ? `<button class="btn btn-danger" onclick="changeUserStatus('${u._id}', 'Banned')">🚫 Ban (Khóa)</button>` : `<button class="btn btn-green" onclick="changeUserStatus('${u._id}', 'Active')">🔓 Mở Khóa</button>`}
+                                ${u.status === 'Pending_KYC' ? `<button class="btn btn-green" onclick="changeUserStatus('${u._id}', 'Active')">Duyệt KYC Seller</button>` : ''}
+                                ${u.status !== 'Banned' ? `<button class="btn btn-danger" onclick="changeUserStatus('${u._id}', 'Banned')">Ban (Khóa)</button>` : `<button class="btn btn-green" onclick="changeUserStatus('${u._id}', 'Active')">Mở Khóa</button>`}
                             ` : '<span style="font-size:12px; color:#888;">Quản trị viên</span>'}
                         </td>
                     </tr>
@@ -702,7 +752,7 @@
                 const stBadge = s.status === 'Active' ? 'badge-active' : (s.status === 'Đã khóa' ? 'badge-banned' : 'badge-pending');
                 return `
                     <tr>
-                        <td><b>🏪 ${s.shop_name}</b></td>
+                        <td><b>${s.shop_name}</b></td>
                         <td>${s.owner_name}</td>
                         <td>${s.description}</td>
                         <td><b>${s.commissionRate || 5}%</b></td>
@@ -734,13 +784,13 @@
 
             document.getElementById('categoryTableBody').innerHTML = categoriesCache.map(c => `
                 <tr>
-                    <td><b>📑 ${c.name}</b></td>
+                    <td><b>${c.name}</b></td>
                     <td>${c.description || 'Danh mục chuẩn của sàn'}</td>
                     <td><span class="badge badge-purple">${c.commissionFee || 5}%</span></td>
                     <td><b>${c.items} SP</b></td>
                     <td>
-                        <button class="btn btn-orange" onclick="openEditCategory('${c._id}')">✏️ Sửa</button>
-                        <button class="btn btn-danger" onclick="deleteCategory('${c._id}')">🗑️ Xóa</button>
+                        <button class="btn btn-orange" onclick="openEditCategory('${c._id}')">Sửa</button>
+                        <button class="btn btn-danger" onclick="deleteCategory('${c._id}')">Xóa</button>
                     </td>
                 </tr>
             `).join('');
@@ -775,7 +825,7 @@
             document.getElementById('catName').value = c.name;
             document.getElementById('catDesc').value = c.description || '';
             document.getElementById('catCommission').value = c.commissionFee || 5;
-            document.getElementById('catFormTitle').innerText = '✏️ Sửa Danh Mục & Phí Hoa Hồng';
+            document.getElementById('catFormTitle').innerText = 'Sửa Danh Mục & Phí Hoa Hồng';
             document.getElementById('btnCancelCat').style.display = 'inline-flex';
         }
 
@@ -784,7 +834,7 @@
             document.getElementById('catName').value = '';
             document.getElementById('catDesc').value = '';
             document.getElementById('catCommission').value = 5;
-            document.getElementById('catFormTitle').innerText = '📑 Tạo Danh Mục Ngành Hàng Lớn';
+            document.getElementById('catFormTitle').innerText = 'Tạo Danh Mục Ngành Hàng Lớn';
             document.getElementById('btnCancelCat').style.display = 'none';
         }
 
@@ -809,15 +859,15 @@
                     <tr>
                         <td><img src="${img}" style="width:42px; height:42px; object-fit:contain; border-radius:8px; border:1px solid #f4acb7;"></td>
                         <td><b>${p.productName}</b></td>
-                        <td><span class="badge badge-purple">🏪 ${p.shopName}</span></td>
+                        <td><span class="badge badge-purple">${p.shopName}</span></td>
                         <td>${p.category}</td>
                         <td style="color:#d81b60; font-weight:800;">${Number(p.price).toLocaleString('vi-VN')}đ</td>
                         <td>${p.quantity}</td>
                         <td><span class="badge ${badgeClass}">${st}</span></td>
                         <td style="display:flex; gap:6px; flex-wrap:wrap;">
-                            ${st !== 'Đã duyệt' ? `<button class="btn btn-green" onclick="moderateProduct('${p._id}', 'Đã duyệt')">✅ Duyệt SP</button>` : ''}
-                            ${st !== 'Từ chối' ? `<button class="btn btn-orange" onclick="moderateProduct('${p._id}', 'Từ chối')">🚫 Từ Chối (Vi Phạm)</button>` : ''}
-                            <button class="btn btn-danger" onclick="forceDeleteProduct('${p._id}')">🗑️ Ép Xóa</button>
+                            ${st !== 'Đã duyệt' ? `<button class="btn btn-green" onclick="moderateProduct('${p._id}', 'Đã duyệt')">Duyệt SP</button>` : ''}
+                            ${st !== 'Từ chối' ? `<button class="btn btn-orange" onclick="moderateProduct('${p._id}', 'Từ chối')">Từ Chối (Vi Phạm)</button>` : ''}
+                            <button class="btn btn-danger" onclick="forceDeleteProduct('${p._id}')">Ép Xóa</button>
                         </td>
                     </tr>
                 `;
@@ -849,21 +899,21 @@
                 return `
                     <tr>
                         <td><b>#${o._id.slice(-6).toUpperCase()}</b></td>
-                        <td><b>👤 ${o.buyerName}</b></td>
-                        <td><span class="badge badge-purple">🏪 ${o.shopName}</span></td>
+                        <td><b>${o.buyerName}</b></td>
+                        <td><span class="badge badge-purple">${o.shopName}</span></td>
                         <td>
                             ${o.productName}
-                            ${o.returnReason ? `<div style="color:#c62828; font-size:11.5px; font-weight:700;">⚠️ Khiếu nại: ${o.returnReason}</div>` : ''}
+                            ${o.returnReason ? `<div style="color:#c62828; font-size:11.5px; font-weight:700;">Khiếu nại: ${o.returnReason}</div>` : ''}
                         </td>
                         <td style="color:#d81b60; font-weight:800;">${Number(o.totalAmount).toLocaleString('vi-VN')}đ</td>
                         <td style="color:#6a1b9a; font-weight:800;">+${Number(o.platformFee || Math.round(o.totalAmount*0.05)).toLocaleString('vi-VN')}đ</td>
                         <td><span class="badge ${stBadge}">${o.status}</span></td>
                         <td style="display:flex; gap:6px; flex-wrap:wrap;">
                             ${o.status !== 'Đã hoàn tiền' && o.status !== 'Đã hoàn thành' ? `
-                                <button class="btn btn-orange" onclick="resolveDispute('${o._id}', 'Đã hoàn tiền')">💸 Hoàn Tiền Cho Khách</button>
+                                <button class="btn btn-orange" onclick="resolveDispute('${o._id}', 'Đã hoàn tiền')">Hoàn Tiền Cho Khách</button>
                             ` : ''}
                             ${o.status !== 'Đã hoàn thành' ? `
-                                <button class="btn btn-green" onclick="resolveDispute('${o._id}', 'Đã hoàn thành')">✅ Tất Toán Cho Shop</button>
+                                <button class="btn btn-green" onclick="resolveDispute('${o._id}', 'Đã hoàn thành')">Tất Toán Cho Shop</button>
                             ` : ''}
                             ${o.status !== 'Hủy đơn' && o.status !== 'Đã hoàn thành' ? `
                                 <button class="btn btn-danger" onclick="resolveDispute('${o._id}', 'Hủy đơn')">Hủy Đơn</button>
@@ -891,7 +941,7 @@
 
             document.getElementById('adminWithdrawalTable').innerHTML = list.map(w => `
                 <tr>
-                    <td><b>🏪 ${w.shopName}</b></td>
+                    <td><b>${w.shopName}</b></td>
                     <td style="color:#d81b60; font-weight:900;">${Number(w.amount).toLocaleString('vi-VN')}đ</td>
                     <td>${w.bankInfo}</td>
                     <td>
@@ -901,7 +951,7 @@
                     </td>
                     <td>
                         ${w.status === 'Chờ duyệt' ? `
-                            <button class="btn btn-green" onclick="processWithdrawal('${w._id}', 'Đã chuyển khoản')">✅ Duyệt & Chuyển Khoản</button>
+                            <button class="btn btn-green" onclick="processWithdrawal('${w._id}', 'Đã chuyển khoản')">Duyệt & Chuyển Khoản</button>
                             <button class="btn btn-danger" onclick="processWithdrawal('${w._id}', 'Từ chối')">Từ Chối</button>
                         ` : '<span style="font-size:12px; color:#888;">Đã đối soát</span>'}
                     </td>
@@ -925,11 +975,11 @@
             const list = await res.json();
             document.getElementById('adminPromoTable').innerHTML = list.map(p => `
                 <tr>
-                    <td><b>🎉 ${p.title}</b></td>
+                    <td><b>${p.title}</b></td>
                     <td><span class="badge badge-purple">${p.code}</span></td>
                     <td style="color:#d81b60; font-weight:900;">-${p.discountPercent}%</td>
                     <td>${p.shopName}</td>
-                    <td><button class="btn btn-danger" onclick="deletePromo('${p._id}')">🗑️ Xóa</button></td>
+                    <td><button class="btn btn-danger" onclick="deletePromo('${p._id}')">Xóa</button></td>
                 </tr>
             `).join('');
         }
@@ -946,7 +996,7 @@
                 method: 'POST',
                 body: JSON.stringify({ title, code, discountPercent, type, shopName: 'Toàn sàn' })
             });
-            alert('🎉 Đã kích hoạt chiến dịch khuyến mãi toàn sàn! Các Seller có thể đăng ký tham gia ngay.');
+            alert('Đã kích hoạt chiến dịch khuyến mãi toàn sàn! Các Seller có thể đăng ký tham gia ngay.');
             document.getElementById('promoTitle').value = '';
             document.getElementById('promoCode').value = '';
             loadPromotionsAdmin();
@@ -991,7 +1041,7 @@
                 method: 'PUT',
                 body: JSON.stringify(payload)
             });
-            if (res.ok) alert('⚙️ Đã lưu cấu hình hệ thống và cổng thanh toán toàn sàn!');
+            if (res.ok) alert('Đã lưu cấu hình hệ thống và cổng thanh toán toàn sàn!');
         }
 
         document.addEventListener('DOMContentLoaded', () => {

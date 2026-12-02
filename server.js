@@ -412,9 +412,29 @@ app.get('/api/seller/shop', authenticate, requireRole('Seller', 'Admin'), async 
 // Cập nhật cấu hình Kho & Vận chuyển của Seller
 app.put('/api/seller/shop', authenticate, requireRole('Seller', 'Admin'), async (req, res) => {
     try {
-        let shopInfo = await Shop.findOne({ owner_name: req.user.username });
-        if (!shopInfo) shopInfo = await Shop.findOne({ shop_name: 'Shop Nhóm 8' });
-        const updated = await Shop.findByIdAndUpdate(shopInfo._id, req.body, { returnDocument: 'after' });
+        const shopInfo = await Shop.findOne({ owner_name: req.user.username });
+        if (!shopInfo) return res.status(404).json({ error: 'Không tìm thấy gian hàng!' });
+
+        const oldName = shopInfo.shop_name;
+        const newName = req.body.shop_name ? req.body.shop_name.trim() : oldName;
+
+        const updated = await Shop.findByIdAndUpdate(
+            shopInfo._id,
+            { ...req.body, shop_name: newName },
+            { returnDocument: 'after' }
+        );
+
+        // Nếu Seller đổi tên Shop -> tự động cập nhật đồng bộ toàn bộ bảng liên quan
+        if (newName && newName !== oldName) {
+            await Promise.all([
+                Product.updateMany({ shopName: oldName }, { $set: { shopName: newName } }),
+                Order.updateMany({ shopName: oldName }, { $set: { shopName: newName } }),
+                Bargain.updateMany({ shopName: oldName }, { $set: { shopName: newName } }),
+                ChatMessage.updateMany({ shopName: oldName }, { $set: { shopName: newName } }),
+                Withdrawal.updateMany({ shopName: oldName }, { $set: { shopName: newName } })
+            ]);
+        }
+
         res.json(updated);
     } catch (err) { res.status(500).json({ error: err.message }); }
 });
@@ -677,21 +697,29 @@ app.post('/api/orders/checkout', authenticate, async (req, res) => {
     } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-app.get('/api/orders', authenticate, requireRole('Admin', 'Seller'), async (req, res) => { 
+app.get('/api/orders', authenticate, requireRole('Admin', 'Seller', 'Buyer'), async (req, res) => { 
     try {
         let query = {};
         if (req.user.role === 'Seller') {
             const shopInfo = await Shop.findOne({ owner_name: req.user.username });
             query.shopName = shopInfo ? shopInfo.shop_name : 'Shop Nhóm 8';
+        } else if (req.user.role === 'Buyer') {
+            query.buyerName = req.user.username;
         }
         res.json(await Order.find(query).sort({ createdAt: -1 })); 
     } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-app.put('/api/orders/:id', authenticate, requireRole('Admin', 'Seller'), async (req, res) => {
+app.put('/api/orders/:id', authenticate, requireRole('Admin', 'Seller', 'Buyer'), async (req, res) => {
     try {
         const order = await Order.findById(req.params.id);
         if (!order) return res.status(404).json({ error: 'Không tìm thấy đơn' });
+
+        // Bảo vệ: Buyer chỉ được sửa đơn của chính mình
+        if (req.user.role === 'Buyer' && order.buyerName !== req.user.username) {
+            return res.status(403).json({ error: 'Bạn không có quyền sửa đơn của người khác!' });
+        }
+
         const updated = await Order.findByIdAndUpdate(req.params.id, req.body, { returnDocument: 'after' });
         res.json(updated);
     } catch (err) { res.status(500).json({ error: err.message }); }
@@ -786,6 +814,23 @@ app.put('/api/auth/profile', authenticate, async (req, res) => {
                 role: user.role
             }
         });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.put('/api/auth/change-password', authenticate, async (req, res) => {
+    try {
+        const { currentPassword, newPassword } = req.body;
+        const user = await User.findById(req.user.userId);
+        if (!user) return res.status(404).json({ error: 'Không tìm thấy tài khoản!' });
+
+        const isMatch = await bcrypt.compare(currentPassword, user.password_hash);
+        if (!isMatch) return res.status(400).json({ error: 'Mật khẩu hiện tại không chính xác!' });
+
+        user.password_hash = await bcrypt.hash(newPassword, 10);
+        await user.save();
+        res.json({ message: 'Đổi mật khẩu thành công!' });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }

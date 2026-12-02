@@ -120,6 +120,85 @@
         }
         .footer-links a { color: #d81b60; text-decoration: none; font-weight: 900; }
         .footer-links a:hover { text-decoration: underline; }
+    
+/* ===== Giữ tông hồng, bỏ các chi tiết hoa mỹ ===== */
+* { box-shadow: none !important; text-shadow: none !important; }
+*:not(img):not(input[type=checkbox]) { border-radius: 6px !important; }
+*:hover { transform: none !important; }
+.tab-view.active, .tab-panel.active, .modal-box { animation: none !important; }
+
+.navbar { backdrop-filter: none !important; background: #fff !important; border-bottom-width: 1px !important; }
+.brand-logo span { background: none !important; -webkit-text-fill-color: #d81b60 !important; color: #d81b60 !important; font-size: 21px !important; font-weight: 700 !important; }
+.nav-tab-btn { border-width: 1px !important; font-weight: 600 !important; }
+.btn-cart-top, .btn-register { background: #d81b60 !important; font-weight: 600 !important; }
+.btn-cart-top:hover, .btn-register:hover { background: #ad1457 !important; opacity: 1 !important; }
+.btn-login { border-width: 1px !important; font-weight: 600 !important; }
+.btn-nav, .btn-card, .btn, .btn-logout, .user-chip { font-weight: 600 !important; border-width: 1px; }
+
+.hero-banner { background: #fbe0e7 !important; border: 1px solid #f4acb7 !important; color: #4a148c !important; }
+.hero-title { font-size: 26px !important; font-weight: 700 !important; }
+.hero-sub { font-weight: 500 !important; }
+.hero-badge { background: #fff !important; border: 1px solid #f4acb7 !important; font-weight: 600 !important; }
+.hero-promo-box { background: #fff !important; border: 1px solid #f4acb7 !important; }
+
+.section-title { font-size: 17px !important; font-weight: 700 !important; }
+.cat-card, .filter-bar, .card-box, .stat-card, .product-card, .chat-container, .chat-messages { border-width: 1px !important; }
+.card-title { font-size: 15px !important; font-weight: 700 !important; border-bottom: 1px solid #f4acb7 !important; }
+.stat-card .value { font-weight: 700 !important; }
+.stat-card h3, th, .form-group label { font-weight: 600 !important; }
+.form-control { border-width: 1px !important; }
+th { border-bottom-width: 1px !important; }
+.badge, .shop-tag, .badge-stock, .badge-sale { font-weight: 600 !important; }
+
+/* Sidebar admin / seller: hồng phẳng, bỏ gradient */
+.sidebar { background: #f9d1da !important; border-right: 1px solid #f4acb7 !important; }
+.sidebar-header, .sidebar-footer { border-color: #f4acb7 !important; border-style: solid !important; border-width: 0 0 1px 0 !important; }
+.sidebar-footer { border-width: 1px 0 0 0 !important; background: transparent !important; }
+.sidebar-header h2 { font-size: 17px !important; font-weight: 700 !important; }
+.sidebar-header p, .shop-badge-header { background: #fff !important; font-weight: 500 !important; }
+.menu-item { background: transparent !important; border: 0 !important; border-left: 3px solid transparent !important; font-weight: 500 !important; }
+.menu-item:hover { background: rgba(255,255,255,.6) !important; }
+.menu-item.active { background: #fff !important; border-left-color: #d81b60 !important; font-weight: 600 !important; }
+.topbar { background: #fff !important; border-bottom-width: 1px !important; }
+.topbar h1, .topbar-title h1 { font-size: 17px !important; font-weight: 700 !important; }
+
+.bar-fill { background: #d81b60 !important; }
+.chart-bars { border-bottom-width: 1px !important; }
+
+.modal-overlay { backdrop-filter: none !important; }
+.modal-box, .modal-card { border-width: 1px !important; }
+.shipping-label-box { border-width: 1px !important; }
+.footer { border-top-width: 1px !important; font-weight: 500 !important; }
+
+/* Trang đăng nhập / đăng ký / giỏ hàng / thanh toán */
+body { background: #fff5f8 !important; }
+.auth-wrapper, .reg-container { border: 1px solid #f4acb7 !important; }
+.auth-banner, .reg-header, .cart-header-banner { background: #fbe0e7 !important; color: #4a148c !important; }
+.reg-header { border-bottom: 1px solid #f4acb7 !important; }
+.auth-banner h1, .reg-header h1, .cart-header-banner h1 { font-size: 22px !important; font-weight: 700 !important; }
+.cart-header-banner { border: 1px solid #f4acb7 !important; }
+.feature-item { background: #fff !important; border: 1px solid #f4acb7 !important; font-weight: 600 !important; }
+.auth-title { font-size: 21px !important; font-weight: 700 !important; }
+.btn-submit, .btn-register-submit, .btn-checkout-next, .btn-confirm-pay { background: #d81b60 !important; font-weight: 600 !important; }
+.btn-submit:hover, .btn-register-submit:hover, .btn-checkout-next:hover, .btn-confirm-pay:hover { background: #ad1457 !important; opacity: 1 !important; }
+.btn-back, .btn-demo, .btn-sandbox-link { border-width: 1px !important; font-weight: 600 !important; }
+.btn-back { background: #fff !important; }
+.btn-demo { background: #fff !important; }
+.form-control { border-width: 1px !important; }
+.quick-demo, .summary-total, .total-final, .qr-preview-box { border-top-style: solid !important; }
+.quick-demo { border-top-width: 1px !important; }
+.summary-total, .total-final { border-top-width: 1px !important; }
+.order-item { border-bottom-style: solid !important; }
+.qr-preview-box { background: #fff0f5 !important; border: 1px solid #d81b60 !important; }
+.qr-img { border-width: 1px !important; }
+.role-card, .method-card { border-width: 1px !important; }
+.role-card.active, .method-card.active { border-width: 2px !important; border-color: #d81b60 !important; }
+#sellerNoteBox { border-style: solid !important; border-width: 1px !important; }
+.brand-logo { background: none !important; -webkit-text-fill-color: #d81b60 !important; color: #d81b60 !important; font-weight: 700 !important; font-size: 21px !important; }
+.qty-btn { border-radius: 4px !important; }
+.alert-box { font-weight: 600 !important; }
+.auth-links a, .footer-links a { font-weight: 700 !important; }
+
     </style>
 </head>
 <body>
@@ -127,7 +206,7 @@
     <div class="reg-container">
         <div class="reg-header">
             <h1>ĐĂNG KÝ TÀI KHOẢN PINKYMART</h1>
-            <p>Tham gia mua sắm thông minh hoặc mở gian hàng kinh doanh miễn phí</p>
+            <p>Mua sắm hoặc mở gian hàng trên PinkyMart</p>
         </div>
 
         <div class="reg-body">
@@ -186,7 +265,7 @@
     <input type="text" id="regShopName" class="form-control" placeholder="VD: Nhà Xinh Decor">
 </div>
 
-            <div id="sellerNoteBox" style="display:none; background:#fff0f5; border:1.5px dashed #d81b60; padding:10px 14px; border-radius:12px; font-size:12px; color:#ad1457; font-weight:700; margin-bottom:12px;">
+            <div id="sellerNoteBox" style="display:none; background:#fff0f5; border:1.5px solid #d81b60; padding:10px 14px; border-radius:12px; font-size:12px; color:#ad1457; font-weight:700; margin-bottom:12px;">
                 <b>Lưu ý cho Người Bán (Seller):</b> Hệ thống sẽ tự động khởi tạo Gian hàng cho bạn và gửi hồ sơ KYC để Admin sàn phê duyệt!
             </div>
 

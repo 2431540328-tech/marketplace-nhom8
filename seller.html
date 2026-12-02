@@ -22,7 +22,7 @@
         .sidebar-header {
             padding: 22px 20px;
             text-align: center;
-            border-bottom: 2px dashed rgba(255, 255, 255, 0.5);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.5);
         }
         .sidebar-header h2 {
             font-size: 21px;
@@ -81,7 +81,7 @@
         }
         .sidebar-footer {
             padding: 16px;
-            border-top: 2px dashed rgba(255, 255, 255, 0.5);
+            border-top: 2px solid rgba(255, 255, 255, 0.5);
             background: rgba(255, 255, 255, 0.2);
             text-align: center;
         }
@@ -152,7 +152,7 @@
             font-size: 17px;
             font-weight: 800;
             margin-bottom: 16px;
-            border-bottom: 2px dashed #f4acb7;
+            border-bottom: 2px solid #f4acb7;
             padding-bottom: 10px;
             display: flex;
             justify-content: space-between;
@@ -272,7 +272,7 @@
             border: 3px solid #f4acb7; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.25);
         }
         .shipping-label-box {
-            border: 2px dashed #ad1457; padding: 16px; border-radius: 12px; background: #fff9fb; margin: 12px 0;
+            border: 2px solid #ad1457; padding: 16px; border-radius: 12px; background: #fff9fb; margin: 12px 0;
             font-size: 13px; line-height: 1.6;
         }
 
@@ -287,6 +287,56 @@
             background: linear-gradient(180deg, #d81b60 0%, #f4acb7 100%);
             border-radius: 8px 8px 0 0; transition: height 0.4s ease;
         }
+    
+/* ===== Giữ tông hồng, bỏ các chi tiết hoa mỹ ===== */
+* { box-shadow: none !important; text-shadow: none !important; }
+*:not(img):not(input[type=checkbox]) { border-radius: 6px !important; }
+*:hover { transform: none !important; }
+.tab-view.active, .tab-panel.active, .modal-box { animation: none !important; }
+
+.navbar { backdrop-filter: none !important; background: #fff !important; border-bottom-width: 1px !important; }
+.brand-logo span { background: none !important; -webkit-text-fill-color: #d81b60 !important; color: #d81b60 !important; font-size: 21px !important; font-weight: 700 !important; }
+.nav-tab-btn { border-width: 1px !important; font-weight: 600 !important; }
+.btn-cart-top, .btn-register { background: #d81b60 !important; font-weight: 600 !important; }
+.btn-cart-top:hover, .btn-register:hover { background: #ad1457 !important; opacity: 1 !important; }
+.btn-login { border-width: 1px !important; font-weight: 600 !important; }
+.btn-nav, .btn-card, .btn, .btn-logout, .user-chip { font-weight: 600 !important; border-width: 1px; }
+
+.hero-banner { background: #fbe0e7 !important; border: 1px solid #f4acb7 !important; color: #4a148c !important; }
+.hero-title { font-size: 26px !important; font-weight: 700 !important; }
+.hero-sub { font-weight: 500 !important; }
+.hero-badge { background: #fff !important; border: 1px solid #f4acb7 !important; font-weight: 600 !important; }
+.hero-promo-box { background: #fff !important; border: 1px solid #f4acb7 !important; }
+
+.section-title { font-size: 17px !important; font-weight: 700 !important; }
+.cat-card, .filter-bar, .card-box, .stat-card, .product-card, .chat-container, .chat-messages { border-width: 1px !important; }
+.card-title { font-size: 15px !important; font-weight: 700 !important; border-bottom: 1px solid #f4acb7 !important; }
+.stat-card .value { font-weight: 700 !important; }
+.stat-card h3, th, .form-group label { font-weight: 600 !important; }
+.form-control { border-width: 1px !important; }
+th { border-bottom-width: 1px !important; }
+.badge, .shop-tag, .badge-stock, .badge-sale { font-weight: 600 !important; }
+
+/* Sidebar admin / seller: hồng phẳng, bỏ gradient */
+.sidebar { background: #f9d1da !important; border-right: 1px solid #f4acb7 !important; }
+.sidebar-header, .sidebar-footer { border-color: #f4acb7 !important; border-style: solid !important; border-width: 0 0 1px 0 !important; }
+.sidebar-footer { border-width: 1px 0 0 0 !important; background: transparent !important; }
+.sidebar-header h2 { font-size: 17px !important; font-weight: 700 !important; }
+.sidebar-header p, .shop-badge-header { background: #fff !important; font-weight: 500 !important; }
+.menu-item { background: transparent !important; border: 0 !important; border-left: 3px solid transparent !important; font-weight: 500 !important; }
+.menu-item:hover { background: rgba(255,255,255,.6) !important; }
+.menu-item.active { background: #fff !important; border-left-color: #d81b60 !important; font-weight: 600 !important; }
+.topbar { background: #fff !important; border-bottom-width: 1px !important; }
+.topbar h1, .topbar-title h1 { font-size: 17px !important; font-weight: 700 !important; }
+
+.bar-fill { background: #d81b60 !important; }
+.chart-bars { border-bottom-width: 1px !important; }
+
+.modal-overlay { backdrop-filter: none !important; }
+.modal-box, .modal-card { border-width: 1px !important; }
+.shipping-label-box { border-width: 1px !important; }
+.footer { border-top-width: 1px !important; font-weight: 500 !important; }
+
     </style>
 </head>
 <body>
@@ -294,7 +344,7 @@
     <!-- SIDEBAR SELLER -->
     <div class="sidebar">
         <div class="sidebar-header">
-            <h2>🌸 SELLER CENTER</h2>
+            <h2>SELLER CENTER</h2>
             <div class="shop-badge-header" id="sidebarShopName">Đang tải gian hàng...</div>
         </div>
         <div class="sidebar-menu">
@@ -311,7 +361,7 @@
         </div>
         <div class="sidebar-footer">
             <div style="font-size:13px; color:#4a148c; font-weight:800; margin-bottom:10px;">
-                👤 Chủ Shop: <span id="sellerName"></span>
+                Chủ Shop: <span id="sellerName"></span>
             </div>
             <button class="btn-logout" onclick="Auth.logout()">Đăng Xuất</button>
         </div>
@@ -340,7 +390,7 @@
                     <!-- Form Đăng / Sửa SP -->
                     <div class="card-box">
                         <h3 class="card-title">
-                            <span id="productFormTitle">➕ Đăng Bán Sản Phẩm Mới</span>
+                            <span id="productFormTitle">Đăng Bán Sản Phẩm Mới</span>
                             <span style="font-size:11px; color:#6a1b9a;">Chọn danh mục có sẵn của sàn</span>
                         </h3>
                         <input type="hidden" id="editProductId">
@@ -386,7 +436,7 @@
 
                         <div style="display:flex; gap:10px; margin-top:8px;">
                             <button class="btn btn-pink" style="flex:1; justify-content:center; padding:11px;" onclick="saveProduct()">
-                                💾 Lưu & Đăng Sản Phẩm
+                                Lưu & Đăng Sản Phẩm
                             </button>
                             <button class="btn btn-danger" id="btnCancelEdit" style="display:none;" onclick="resetProductForm()">
                                 Hủy sửa
@@ -396,7 +446,7 @@
 
                     <!-- Chương trình Khuyến mãi của sàn -->
                     <div class="card-box" style="background:#fff9fb;">
-                        <h3 class="card-title">🎉 Chương Trình Khuyến Mãi Của Sàn Đang Mở</h3>
+                        <h3 class="card-title">Chương Trình Khuyến Mãi Của Sàn Đang Mở</h3>
                         <p style="font-size:12.5px; color:#6a1b9a; margin-bottom:12px;">
                             Bạn có thể đăng ký cho sản phẩm của shop tham gia các chiến dịch Flash Sale dưới đây ở khung bên trái:
                         </p>
@@ -407,7 +457,7 @@
                 <!-- Danh sách sản phẩm của Shop -->
                 <div class="card-box">
                     <h3 class="card-title">
-                        <span>📦 Danh Sách Sản Phẩm Trong Gian Hàng Của Bạn</span>
+                        <span>Danh Sách Sản Phẩm Trong Gian Hàng Của Bạn</span>
                         <span style="font-size:12px; color:#ad1457;">Chỉnh sửa nhanh giá, tồn kho hoặc ngừng kinh doanh</span>
                     </h3>
                     <table>
@@ -434,7 +484,7 @@
             <div id="tab-bargains" class="tab-panel">
                 <div class="card-box">
                     <h3 class="card-title">
-                        <span>🤝 Quản Lý Yêu Cầu Mặc Cả / Trả Giá Từ Khách Hàng</span>
+                        <span>Quản Lý Yêu Cầu Mặc Cả / Trả Giá Từ Khách Hàng</span>
                         <div style="display:flex; gap:8px; flex-wrap:wrap;">
                             <button class="btn btn-pastel" onclick="filterBargains('ALL')">Tất cả</button>
                             <button class="btn btn-pastel" onclick="filterBargains('Chờ Shop duyệt')">Chờ duyệt</button>
@@ -443,7 +493,7 @@
                         </div>
                     </h3>
                     <p style="font-size:12.5px; color:#6a1b9a; margin-bottom:14px;">
-                        💡 Khi bạn bấm <b>"Duyệt bán"</b>, sản phẩm sẽ tự động được thêm vào Giỏ hàng của khách với mức giá chốt mặc cả.
+                        Khi bạn bấm <b>"Duyệt bán"</b>, sản phẩm sẽ tự động được thêm vào Giỏ hàng của khách với mức giá chốt mặc cả.
                     </p>
                     <table>
                         <thead>
@@ -468,7 +518,7 @@
             <div id="tab-orders" class="tab-panel">
                 <div class="card-box">
                     <h3 class="card-title">
-                        <span>🧾 Danh Sách Đơn Hàng Khách Đặt Vào Shop</span>
+                        <span>Danh Sách Đơn Hàng Khách Đặt Vào Shop</span>
                         <div style="display:flex; gap:8px;">
                             <button class="btn btn-pastel" onclick="filterOrders('ALL')">Tất cả</button>
                             <button class="btn btn-pastel" onclick="filterOrders('Chờ duyệt')">Đơn mới</button>
@@ -500,10 +550,10 @@
             <div id="tab-shipping" class="tab-panel">
                 <div class="grid-2">
                     <div class="card-box">
-                        <h3 class="card-title">🚚 Thiết Lập Phí Vận Chuyển & Đóng Gói</h3>
+                        <h3 class="card-title">Thiết Lập Phí Vận Chuyển & Đóng Gói</h3>
                         <div class="form-group">
                             <label>Tên Gian Hàng Của Bạn</label>
-                            <input type="text" id="cfgShopName" class="form-control">
+                            <input type="text" id="cfgShopName" class="form-control" readonly>
                         </div>
                         <div class="form-group">
                             <label>Mô tả Gian hàng</label>
@@ -526,11 +576,11 @@
                                 <label><input type="checkbox" class="carrier-cb" value="J&T Express"> J&T Express</label>
                             </div>
                         </div>
-                        <button class="btn btn-pink" onclick="saveShippingConfig()">💾 Lưu Thiết Lập Kho & Vận Chuyển</button>
+                        <button class="btn btn-pink" onclick="saveShippingConfig()">Lưu Thiết Lập Kho & Vận Chuyển</button>
                     </div>
 
                     <div class="card-box">
-                        <h3 class="card-title">📦 Kiểm Kê Nhanh Số Lượng Tồn Kho</h3>
+                        <h3 class="card-title">Kiểm Kê Nhanh Số Lượng Tồn Kho</h3>
                         <p style="font-size:12.5px; color:#6a1b9a; margin-bottom:12px;">
                             Cập nhật nhanh số lượng tồn kho thực tế để tránh hết hàng khi khách đặt mua:
                         </p>
@@ -554,7 +604,7 @@
             <div id="tab-chat" class="tab-panel">
                 <div class="card-box">
                     <h3 class="card-title">
-                        <span>💬 Trung Tâm Tin Nhắn Chăm Sóc Khách Hàng (Shop Chat)</span>
+                        <span>Trung Tâm Tin Nhắn Chăm Sóc Khách Hàng (Shop Chat)</span>
                         <button class="btn btn-pastel" onclick="simulateBuyerQuestion()">+ Giả lập câu hỏi mới từ Khách</button>
                     </h3>
                     <div class="chat-container">
@@ -595,18 +645,18 @@
                     </div>
                     <div class="stat-card">
                         <h3>Điểm Đánh Giá Gian Hàng</h3>
-                        <div class="value" id="repRating">4.9 ⭐</div>
+                        <div class="value" id="repRating">4.9 </div>
                         <div class="sub">Uy tín đối tác cao</div>
                     </div>
                 </div>
 
                 <div class="grid-2">
                     <div class="card-box">
-                        <h3 class="card-title">📈 Biểu Đồ Doanh Thu Gian Hàng Theo Trạng Thái Đơn</h3>
+                        <h3 class="card-title">Biểu Đồ Doanh Thu Gian Hàng Theo Trạng Thái Đơn</h3>
                         <div class="chart-bars" id="sellerChartBars"></div>
                     </div>
                     <div class="card-box">
-                        <h3 class="card-title">⭐ Đánh Giá Của Khách Hàng Về Sản Phẩm Shop</h3>
+                        <h3 class="card-title">Đánh Giá Của Khách Hàng Về Sản Phẩm Shop</h3>
                         <table>
                             <thead>
                                 <tr><th>Khách Mua</th><th>Sản Phẩm</th><th>Số Sao</th><th>Nhận Xét</th></tr>
@@ -641,7 +691,7 @@
 
                 <div class="grid-2">
                     <div class="card-box">
-                        <h3 class="card-title">🏦 Yêu Cầu Rút Tiền Doanh Thu</h3>
+                        <h3 class="card-title">Yêu Cầu Rút Tiền Doanh Thu</h3>
                         <div class="form-group">
                             <label>Số tiền muốn rút (VNĐ)</label>
                             <input type="number" id="withdrawAmount" class="form-control" placeholder="VD: 300000">
@@ -651,12 +701,12 @@
                             <input type="text" id="withdrawBank" class="form-control" value="Vietcombank - 007100888999 - CHU SHOP">
                         </div>
                         <button class="btn btn-green" style="width:100%; justify-content:center; padding:12px;" onclick="submitWithdrawal()">
-                            💸 Gửi Yêu Cầu Rút Tiền Cho Admin Duyệt
+                            Gửi Yêu Cầu Rút Tiền Cho Admin Duyệt
                         </button>
                     </div>
 
                     <div class="card-box">
-                        <h3 class="card-title">📜 Lịch Sử Lệnh Rút Tiền Của Shop</h3>
+                        <h3 class="card-title">Lịch Sử Lệnh Rút Tiền Của Shop</h3>
                         <table>
                             <thead>
                                 <tr>
@@ -678,10 +728,10 @@
     <!-- MODAL IN PHIẾU GIAO HÀNG -->
     <div class="modal-overlay" id="printModal">
         <div class="modal-card">
-            <h3 style="color:#ad1457; font-weight:900; text-align:center;">🖨️ PHIẾU GIAO HÀNG ĐIỆN TỬ (AWB)</h3>
+            <h3 style="color:#ad1457; font-weight:900; text-align:center;">PHIẾU GIAO HÀNG ĐIỆN TỬ (AWB)</h3>
             <div class="shipping-label-box" id="printLabelContent"></div>
             <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:15px;">
-                <button class="btn btn-pink" onclick="window.print()">🖨️ In Phiếu Ngay</button>
+                <button class="btn btn-pink" onclick="window.print()">In Phiếu Ngay</button>
                 <button class="btn btn-pastel" onclick="closePrintModal()">Đóng</button>
             </div>
         </div>
@@ -727,7 +777,7 @@
                 if (res.ok) {
                     currentShop = await res.json();
                     if (currentShop) {
-                        document.getElementById('sidebarShopName').innerText = `🏪 ${currentShop.shop_name}`;
+                        document.getElementById('sidebarShopName').innerText = `${currentShop.shop_name}`;
                         document.getElementById('shopStatusBadge').innerText = `Trạng thái Shop: ${currentShop.status}`;
                         document.getElementById('cfgShopName').value = currentShop.shop_name || '';
                         document.getElementById('cfgShopDesc').value = currentShop.description || '';
@@ -758,7 +808,7 @@
                         allPromotions.map(p => `<option value="${p.title} (-${p.discountPercent}%)">${p.title} (Mã: ${p.code} - Giảm ${p.discountPercent}%)</option>`).join('');
 
                     document.getElementById('platformPromoList').innerHTML = allPromotions.map(p => `
-                        <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px dashed #f4acb7;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #f4acb7;">
                             <div>
                                 <b style="color:#d81b60;">${p.title}</b>
                                 <div style="margin-top:4px;"><span class="badge badge-purple">Mã: ${p.code} (-${p.discountPercent}%)</span></div>
@@ -793,12 +843,12 @@
                             <td style="color:#d81b60; font-weight:900;">${Number(p.price).toLocaleString('vi-VN')}đ</td>
                             <td><b style="color:${p.quantity > 5 ? '#2e7d32' : '#c62828'};">${p.quantity}</b></td>
                             <td>
-                                ${p.campaignName ? `<span class="badge badge-pending">🔥 ${p.campaignName} (-${p.flashSaleDiscount || 10}%)</span>` : `<span style="font-size:12px; color:#888;">Nguyên giá</span>`}
+                                ${p.campaignName ? `<span class="badge badge-pending">${p.campaignName} (-${p.flashSaleDiscount || 10}%)</span>` : `<span style="font-size:12px; color:#888;">Nguyên giá</span>`}
                             </td>
                             <td><span class="badge ${statusBadge}">${p.approvalStatus || 'Đã duyệt'}</span></td>
                             <td>
-                                <button class="btn btn-orange" onclick="openEditProduct('${p._id}')">✏️ Sửa</button>
-                                <button class="btn btn-danger" onclick="deleteSellerProduct('${p._id}')">🗑️ Xóa</button>
+                                <button class="btn btn-orange" onclick="openEditProduct('${p._id}')">Sửa</button>
+                                <button class="btn btn-danger" onclick="deleteSellerProduct('${p._id}')">Xóa</button>
                             </td>
                         </tr>
                     `;
@@ -864,7 +914,7 @@
             document.getElementById('pCampaign').value = p.campaignName || '';
             document.getElementById('pFlashDiscount').value = p.flashSaleDiscount || 0;
 
-            document.getElementById('productFormTitle').innerText = '✏️ Chỉnh Sửa Giá & Tồn Kho Sản Phẩm';
+            document.getElementById('productFormTitle').innerText = 'Chỉnh Sửa Giá & Tồn Kho Sản Phẩm';
             document.getElementById('btnCancelEdit').style.display = 'inline-flex';
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -878,7 +928,7 @@
             document.getElementById('pDesc').value = '';
             document.getElementById('pCampaign').value = '';
             document.getElementById('pFlashDiscount').value = 0;
-            document.getElementById('productFormTitle').innerText = '➕ Đăng Bán Sản Phẩm Mới';
+            document.getElementById('productFormTitle').innerText = 'Đăng Bán Sản Phẩm Mới';
             document.getElementById('btnCancelEdit').style.display = 'none';
         }
 
@@ -939,7 +989,7 @@
 
                 return `
                     <tr>
-                        <td><b>👤 ${b.buyerName}</b></td>
+                        <td><b>${b.buyerName}</b></td>
                         <td><b style="color:#4a148c;">${b.productName}</b></td>
                         <td style="text-decoration:line-through; color:#888;">${Number(b.originalPrice).toLocaleString('vi-VN')}đ</td>
                         <td style="color:#d81b60; font-weight:900; font-size:14px;">${Number(b.offeredPrice).toLocaleString('vi-VN')}đ</td>
@@ -947,8 +997,8 @@
                         <td><span class="badge ${badgeClass}">${b.status}</span></td>
                         <td style="display:flex; gap:6px;">
                             ${b.status === 'Chờ Shop duyệt' ? `
-                                <button class="btn btn-green" onclick="respondBargain('${b._id}', 'Đã chấp nhận')">✅ Duyệt bán</button>
-                                <button class="btn btn-danger" onclick="respondBargain('${b._id}', 'Từ chối')">✖ Từ chối</button>
+                                <button class="btn btn-green" onclick="respondBargain('${b._id}', 'Đã chấp nhận')">Duyệt bán</button>
+                                <button class="btn btn-danger" onclick="respondBargain('${b._id}', 'Từ chối')">Từ chối</button>
                             ` : `<span style="font-size:12px; color:#888;">Đã phản hồi</span>`}
                         </td>
                     </tr>
@@ -962,7 +1012,7 @@
                 body: JSON.stringify({ status })
             });
             if (status === 'Đã chấp nhận') {
-                alert('✅ Đã chấp nhận giá mặc cả! Sản phẩm đã tự động thêm vào giỏ hàng của khách.');
+                alert('Đã chấp nhận giá mặc cả! Sản phẩm đã tự động thêm vào giỏ hàng của khách.');
             }
             loadBargains();
         }
@@ -1000,25 +1050,25 @@
                 return `
                     <tr>
                         <td><b>#${o._id.slice(-6).toUpperCase()}</b></td>
-                        <td><b>👤 ${o.buyerName}</b></td>
+                        <td><b>${o.buyerName}</b></td>
                         <td>
                             ${o.productName}
-                            ${o.returnReason ? `<div style="color:#c62828; font-size:11.5px; margin-top:4px;">⚠️ Lý do đổi trả: ${o.returnReason}</div>` : ''}
+                            ${o.returnReason ? `<div style="color:#c62828; font-size:11.5px; margin-top:4px;">Lý do đổi trả: ${o.returnReason}</div>` : ''}
                         </td>
                         <td style="font-weight:800;">${Number(o.totalAmount).toLocaleString('vi-VN')}đ</td>
                         <td style="color:#2e7d32; font-weight:900;">${Number(o.sellerNet || Math.round(o.totalAmount*0.95)).toLocaleString('vi-VN')}đ</td>
                         <td><span class="badge badge-purple">${o.shippingCarrier || 'GHN Express'}</span></td>
                         <td><span class="badge ${badgeClass}">${o.status}</span></td>
                         <td style="display:flex; gap:6px; flex-wrap:wrap;">
-                            <button class="btn btn-info" onclick="showPrintModal('${o._id}')">🖨️ In Phiếu Giao</button>
+                            <button class="btn btn-info" onclick="showPrintModal('${o._id}')">In Phiếu Giao</button>
                             ${(o.status === 'Chờ duyệt' || o.status === 'Đang chuẩn bị hàng') ? `
-                                <button class="btn btn-pink" onclick="shipOrderToCarrier('${o._id}')">🚚 Giao Cho ĐVVC</button>
+                                <button class="btn btn-pink" onclick="shipOrderToCarrier('${o._id}')">Giao Cho ĐVVC</button>
                             ` : ''}
                             ${o.status === 'Đang giao hàng' ? `
-                                <button class="btn btn-green" onclick="updateOrderStatus('${o._id}', 'Đã hoàn thành')">✅ Xác Nhận Đã Giao</button>
+                                <button class="btn btn-green" onclick="updateOrderStatus('${o._id}', 'Đã hoàn thành')">Xác Nhận Đã Giao</button>
                             ` : ''}
                             ${o.status === 'Yêu cầu đổi trả/hoàn tiền' ? `
-                                <button class="btn btn-orange" onclick="handleReturnOrder('${o._id}', 'Đã hoàn tiền')">🔄 Đồng Ý Hoàn Tiền</button>
+                                <button class="btn btn-orange" onclick="handleReturnOrder('${o._id}', 'Đã hoàn tiền')">Đồng Ý Hoàn Tiền</button>
                                 <button class="btn btn-danger" onclick="handleReturnOrder('${o._id}', 'Đã hoàn thành')">Từ Chối Đổi Trả</button>
                             ` : ''}
                         </td>
@@ -1057,7 +1107,7 @@
                 method: 'PUT',
                 body: JSON.stringify({ status: 'Đang giao hàng', trackingCode })
             });
-            alert(`📦 Đã bàn giao kiện hàng cho đơn vị vận chuyển! Mã vận đơn: ${trackingCode}`);
+            alert(`Đã bàn giao kiện hàng cho đơn vị vận chuyển! Mã vận đơn: ${trackingCode}`);
             loadSellerOrders();
         }
 
@@ -1079,21 +1129,20 @@
 
         // TAB 3: LƯU CẤU HÌNH KHO & VẬN CHUYỂN
         async function saveShippingConfig() {
-    const shop_name = document.getElementById('cfgShopName').value.trim();
-    const description = document.getElementById('cfgShopDesc').value.trim();
-    const shippingFee = Number(document.getElementById('cfgShippingFee').value);
-    const packagingNote = document.getElementById('cfgPackaging').value.trim();
-    const shippingPartners = Array.from(document.querySelectorAll('.carrier-cb:checked')).map(cb => cb.value);
+            const description = document.getElementById('cfgShopDesc').value.trim();
+            const shippingFee = Number(document.getElementById('cfgShippingFee').value);
+            const packagingNote = document.getElementById('cfgPackaging').value.trim();
+            const shippingPartners = Array.from(document.querySelectorAll('.carrier-cb:checked')).map(cb => cb.value);
 
-    const res = await Auth.apiFetch(`${API_BASE}/seller/shop`, {
-        method: 'PUT',
-        body: JSON.stringify({ shop_name, description, shippingFee, packagingNote, shippingPartners })
-    });
-    if (res.ok) {
-        alert('Đã lưu tên Shop và cấu hình vận chuyển!');
-        loadShopInfo();
-    }
-}
+            const res = await Auth.apiFetch(`${API_BASE}/seller/shop`, {
+                method: 'PUT',
+                body: JSON.stringify({ description, shippingFee, packagingNote, shippingPartners })
+            });
+            if (res.ok) {
+                alert('Đã lưu cấu hình phí vận chuyển, quy chuẩn đóng gói và đối tác giao nhận!');
+                loadShopInfo();
+            }
+        }
 
         // TAB 4: CHAT CSKH
         async function loadChats() {
@@ -1108,7 +1157,7 @@
 
             document.getElementById('chatUserList').innerHTML = buyers.map(b => `
                 <div class="chat-user-item ${b === activeBuyerChat ? 'active' : ''}" onclick="selectChatBuyer('${b}')">
-                    👤 Khách: ${b}
+                    Khách: ${b}
                     <div style="font-size:11px; font-weight:normal; color:#666;">Hỏi về sản phẩm</div>
                 </div>
             `).join('');
@@ -1128,7 +1177,7 @@
             box.innerHTML = msgs.map(m => `
                 <div class="msg-bubble ${m.senderRole === 'Seller' ? 'msg-seller' : 'msg-buyer'}">
                     <div style="font-size:10.5px; opacity:0.75; margin-bottom:3px;">
-                        <b>${m.senderRole === 'Seller' ? '🏪 Shop phản hồi' : '👤 Khách ' + m.buyerName}</b> • SP: ${m.productName || 'Chung'}
+                        <b>${m.senderRole === 'Seller' ? 'Shop phản hồi' : 'Khách ' + m.buyerName}</b> • SP: ${m.productName || 'Chung'}
                     </div>
                     <div>${m.message}</div>
                 </div>
@@ -1180,7 +1229,7 @@
             document.getElementById('repCompletedOrders').innerText = `${completed.length} đơn đã hoàn thành`;
             if (currentShop) {
                 document.getElementById('repVisits').innerText = Number(currentShop.visits || 1280).toLocaleString('vi-VN');
-                document.getElementById('repRating').innerText = (currentShop.rating || 4.9) + ' ⭐';
+                document.getElementById('repRating').innerText = (currentShop.rating || 4.9) + ' ';
             }
 
             // Vẽ biểu đồ cột theo trạng thái đơn
@@ -1210,7 +1259,7 @@
                     <tr>
                         <td><b>${r.buyerName}</b></td>
                         <td>${r.productName}</td>
-                        <td style="color:#f59e0b; font-weight:800;">⭐ ${r.rating}/5</td>
+                        <td style="color:#f59e0b; font-weight:800;">${r.rating}/5</td>
                         <td>${r.comment}</td>
                     </tr>
                 `).join('');
@@ -1267,7 +1316,7 @@
                 body: JSON.stringify({ amount, bankInfo })
             });
             if (res.ok) {
-                alert(`💸 Đã tạo lệnh rút ${amount.toLocaleString('vi-VN')}đ thành công! Đang chờ Admin sàn đối soát & chuyển khoản.`);
+                alert(`Đã tạo lệnh rút ${amount.toLocaleString('vi-VN')}đ thành công! Đang chờ Admin sàn đối soát & chuyển khoản.`);
                 document.getElementById('withdrawAmount').value = '';
                 loadFinance();
             }

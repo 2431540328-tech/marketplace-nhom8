@@ -304,7 +304,7 @@
             font-size: 18px;
             font-weight: 900;
             margin-bottom: 16px;
-            border-bottom: 2px dashed #f4acb7;
+            border-bottom: 2px solid #f4acb7;
             padding-bottom: 10px;
             display: flex;
             justify-content: space-between;
@@ -339,6 +339,56 @@
             font-weight: 700;
             margin-top: 30px;
         }
+    
+/* ===== Giữ tông hồng, bỏ các chi tiết hoa mỹ ===== */
+* { box-shadow: none !important; text-shadow: none !important; }
+*:not(img):not(input[type=checkbox]) { border-radius: 6px !important; }
+*:hover { transform: none !important; }
+.tab-view.active, .tab-panel.active, .modal-box { animation: none !important; }
+
+.navbar { backdrop-filter: none !important; background: #fff !important; border-bottom-width: 1px !important; }
+.brand-logo span { background: none !important; -webkit-text-fill-color: #d81b60 !important; color: #d81b60 !important; font-size: 21px !important; font-weight: 700 !important; }
+.nav-tab-btn { border-width: 1px !important; font-weight: 600 !important; }
+.btn-cart-top, .btn-register { background: #d81b60 !important; font-weight: 600 !important; }
+.btn-cart-top:hover, .btn-register:hover { background: #ad1457 !important; opacity: 1 !important; }
+.btn-login { border-width: 1px !important; font-weight: 600 !important; }
+.btn-nav, .btn-card, .btn, .btn-logout, .user-chip { font-weight: 600 !important; border-width: 1px; }
+
+.hero-banner { background: #fbe0e7 !important; border: 1px solid #f4acb7 !important; color: #4a148c !important; }
+.hero-title { font-size: 26px !important; font-weight: 700 !important; }
+.hero-sub { font-weight: 500 !important; }
+.hero-badge { background: #fff !important; border: 1px solid #f4acb7 !important; font-weight: 600 !important; }
+.hero-promo-box { background: #fff !important; border: 1px solid #f4acb7 !important; }
+
+.section-title { font-size: 17px !important; font-weight: 700 !important; }
+.cat-card, .filter-bar, .card-box, .stat-card, .product-card, .chat-container, .chat-messages { border-width: 1px !important; }
+.card-title { font-size: 15px !important; font-weight: 700 !important; border-bottom: 1px solid #f4acb7 !important; }
+.stat-card .value { font-weight: 700 !important; }
+.stat-card h3, th, .form-group label { font-weight: 600 !important; }
+.form-control { border-width: 1px !important; }
+th { border-bottom-width: 1px !important; }
+.badge, .shop-tag, .badge-stock, .badge-sale { font-weight: 600 !important; }
+
+/* Sidebar admin / seller: hồng phẳng, bỏ gradient */
+.sidebar { background: #f9d1da !important; border-right: 1px solid #f4acb7 !important; }
+.sidebar-header, .sidebar-footer { border-color: #f4acb7 !important; border-style: solid !important; border-width: 0 0 1px 0 !important; }
+.sidebar-footer { border-width: 1px 0 0 0 !important; background: transparent !important; }
+.sidebar-header h2 { font-size: 17px !important; font-weight: 700 !important; }
+.sidebar-header p, .shop-badge-header { background: #fff !important; font-weight: 500 !important; }
+.menu-item { background: transparent !important; border: 0 !important; border-left: 3px solid transparent !important; font-weight: 500 !important; }
+.menu-item:hover { background: rgba(255,255,255,.6) !important; }
+.menu-item.active { background: #fff !important; border-left-color: #d81b60 !important; font-weight: 600 !important; }
+.topbar { background: #fff !important; border-bottom-width: 1px !important; }
+.topbar h1, .topbar-title h1 { font-size: 17px !important; font-weight: 700 !important; }
+
+.bar-fill { background: #d81b60 !important; }
+.chart-bars { border-bottom-width: 1px !important; }
+
+.modal-overlay { backdrop-filter: none !important; }
+.modal-box, .modal-card { border-width: 1px !important; }
+.shipping-label-box { border-width: 1px !important; }
+.footer { border-top-width: 1px !important; font-weight: 500 !important; }
+
     </style>
 </head>
 <body>
@@ -346,7 +396,7 @@
     <!-- NAVBAR -->
     <nav class="navbar">
         <a href="buyer.html" class="brand-logo">
-            <span id="navLogo">🌸 PINKYMART</span>
+            <span id="navLogo">PINKYMART</span>
         </a>
 
         <div class="nav-links">
@@ -355,16 +405,16 @@
             <button class="nav-tab-btn" onclick="switchView('view-orders', this)">Đơn Hàng & Đổi Trả</button>
             <button class="nav-tab-btn" onclick="switchView('view-chat', this)">Chat Shop</button>
             <button class="nav-tab-btn" onclick="switchView('view-reviews', this)">Đánh Giá</button>
-            <button class="nav-tab-btn" id="btnProfileTab" onclick="switchView('view-profile', this)">👤 Hồ Sơ & Địa Chỉ</button>
+            <button class="nav-tab-btn" id="btnProfileTab" onclick="switchView('view-profile', this)">Hồ Sơ & Địa Chỉ</button>
         </div>
 
         <div class="nav-actions">
             <a href="cart.html" class="btn-cart-top">
-                🛒 Giỏ Hàng
+                Giỏ Hàng
                 <span class="cart-badge-count" id="navCartCount">0</span>
             </a>
             <span class="user-chip" onclick="switchView('view-profile', document.getElementById('btnProfileTab'))" title="Bấm để sửa hồ sơ">
-                👤 <span id="buyerName"></span>
+                <span id="buyerName"></span>
             </span>
             <button class="btn-logout" onclick="Auth.logout()">Đăng Xuất</button>
         </div>
@@ -379,27 +429,27 @@
             <div class="hero-banner">
                 <div>
                     <div class="hero-badges">
-                        <span class="hero-badge">🤝 Mặc Cả Trực Tuyến Với Shop</span>
-                        <span class="hero-badge">🔥 Mua Chung Nhóm Giảm 15%</span>
-                        <span class="hero-badge">🏦 Thanh Toán VNPAY Sandbox</span>
+                        <span class="hero-badge">Trả giá trực tiếp với shop</span>
+                        <span class="hero-badge">Mua chung theo nhóm</span>
+                        <span class="hero-badge">Thanh toán VNPAY</span>
                     </div>
-                    <h1 class="hero-title" id="heroBannerTitle">CHÀO MỪNG ĐẾN VỚI KHÔNG GIAN MUA SẮM HỒNG PHẤN</h1>
+                    <h1 class="hero-title" id="heroBannerTitle">PinkyMart - Mua sắm từ nhiều gian hàng</h1>
                     <p class="hero-sub">
-                        Chọn sản phẩm yêu thích từ nhiều Gian hàng, bấm "Mua Ngay" để sang Giỏ hàng hoặc "Trả Giá" để thương lượng mức giá hời nhất trực tiếp với Chủ Shop!
+                        Chọn sản phẩm từ nhiều gian hàng. Bấm "Mua Ngay" để chuyển sang giỏ hàng hoặc "Trả Giá" để thương lượng giá trực tiếp với chủ shop.
                     </p>
                     <div style="display:flex; gap:12px; flex-wrap:wrap;">
                         <a href="cart.html" class="btn-cart-top" style="padding:12px 24px; font-size:14.5px;">
-                            🛒 Xem Giỏ Hàng Của Tôi →
+                            Xem Giỏ Hàng Của Tôi →
                         </a>
                         <a href="checkout.html" class="btn-cart-top" style="background:white; color:#d81b60; padding:12px 22px; font-size:14.5px;">
-                            💳 Đến Trang Thanh Toán VNPAY
+                            Đến Trang Thanh Toán VNPAY
                         </a>
                     </div>
                 </div>
 
                 <div class="hero-promo-box">
-                    <h3 style="color:#ad1457; font-size:15.5px; font-weight:900; margin-bottom:10px; border-bottom:2px dashed #f4acb7; padding-bottom:8px;">
-                        🎉 Mã Giảm Giá Toàn Sàn Đang Mở
+                    <h3 style="color:#ad1457; font-size:15.5px; font-weight:900; margin-bottom:10px; border-bottom:2px solid #f4acb7; padding-bottom:8px;">
+                        Mã Giảm Giá Toàn Sàn Đang Mở
                     </h3>
                     <div id="promoListBox" style="font-size:13px; display:flex; flex-direction:column; gap:8px;"></div>
                 </div>
@@ -407,19 +457,19 @@
 
             <!-- DANH MỤC NGÀNH HÀNG -->
             <div class="section-title">
-                <span>📑 Danh Mục Ngành Hàng Nổi Bật</span>
+                <span>Danh Mục Ngành Hàng Nổi Bật</span>
                 <span style="font-size:13px; color:#6a1b9a; cursor:pointer;" onclick="selectCategoryCard('all')">Xem tất cả danh mục</span>
             </div>
             <div class="category-row" id="categoryRow"></div>
 
             <!-- BỘ LỌC THÔNG MINH -->
             <div class="filter-bar">
-                <input type="text" id="searchInput" class="form-control" placeholder="🔍 Tìm kiếm tên sản phẩm..." oninput="loadProducts()" style="flex:2; min-width:200px;">
+                <input type="text" id="searchInput" class="form-control" placeholder="Tìm kiếm tên sản phẩm..." oninput="loadProducts()" style="flex:2; min-width:200px;">
                 <select id="shopFilter" class="form-control" onchange="loadProducts()" style="flex:1; min-width:160px;">
-                    <option value="all">🏪 Tất cả Gian hàng</option>
+                    <option value="all">Tất cả Gian hàng</option>
                 </select>
                 <select id="categoryFilter" class="form-control" onchange="loadProducts()" style="flex:1; min-width:150px;">
-                    <option value="all">📑 Tất cả Danh mục</option>
+                    <option value="all">Tất cả Danh mục</option>
                 </select>
                 <select id="sortPrice" class="form-control" onchange="loadProducts()" style="flex:1; min-width:150px;">
                     <option value="default">Sắp xếp theo giá</option>
@@ -430,8 +480,8 @@
 
             <!-- LƯỚI SẢN PHẨM -->
             <div class="section-title">
-                <span>✨ Sản Phẩm Chính Hãng Trên Sàn</span>
-                <span style="font-size:13px; color:#8e24aa;">💡 Bấm "Mua Ngay" (Buy Now) để chuyển thẳng đến Giỏ hàng!</span>
+                <span>Sản Phẩm Chính Hãng Trên Sàn</span>
+                <span style="font-size:13px; color:#8e24aa;"></span>
             </div>
             <div class="product-grid" id="productGrid"></div>
         </div>
@@ -442,7 +492,7 @@
         <div id="view-bargains" class="tab-view">
             <div class="card-box">
                 <h3 class="card-title">
-                    <span>🤝 Lịch Sử Mặc Cả / Trả Giá Với Các Gian Hàng</span>
+                    <span>Lịch Sử Mặc Cả / Trả Giá Với Các Gian Hàng</span>
                     <span class="badge badge-purple">Khi Shop duyệt, sản phẩm tự động vào Giỏ hàng với giá chốt!</span>
                 </h3>
                 <table>
@@ -466,7 +516,7 @@
         <div id="view-orders" class="tab-view">
             <div class="card-box">
                 <h3 class="card-title">
-                    <span>📦 Theo Dõi Đơn Hàng & Yêu Cầu Đổi Trả / Hoàn Tiền</span>
+                    <span>Theo Dõi Đơn Hàng & Yêu Cầu Đổi Trả / Hoàn Tiền</span>
                     <a href="cart.html" class="btn-card btn-buy-now" style="text-decoration:none;">+ Đặt Thêm Đơn Mới</a>
                 </h3>
                 <table>
@@ -492,8 +542,8 @@
         <div id="view-chat" class="tab-view">
             <div class="card-box" style="max-width:850px; margin:0 auto;">
                 <h3 class="card-title">
-                    <span>💬 Trò Chuyện Trực Tiếp Với Chủ Gian Hàng</span>
-                    <span class="badge badge-purple" id="chatShopBadge">🏪 Shop Nhóm 8</span>
+                    <span>Trò Chuyện Trực Tiếp Với Chủ Gian Hàng</span>
+                    <span class="badge badge-purple" id="chatShopBadge">Shop Nhóm 8</span>
                 </h3>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
                     <div>
@@ -522,7 +572,7 @@
              ========================================== -->
         <div id="view-reviews" class="tab-view">
             <div class="card-box" style="max-width:650px; margin:0 auto 22px;">
-                <h3 class="card-title">✍️ Gửi Đánh Giá Sản Phẩm Đã Nhận Hàng</h3>
+                <h3 class="card-title">Gửi Đánh Giá Sản Phẩm Đã Nhận Hàng</h3>
                 <div class="form-group">
                     <label>Tên sản phẩm</label>
                     <input type="text" id="revProdName" class="form-control" placeholder="VD: Áo Hoodie Local Brand Pastel">
@@ -530,22 +580,22 @@
                 <div class="form-group">
                     <label>Mức sao đánh giá</label>
                     <select id="revRating" class="form-control">
-                        <option value="5">⭐⭐⭐⭐⭐ 5 Sao (Tuyệt vời)</option>
-                        <option value="4">⭐⭐⭐⭐ 4 Sao (Tốt)</option>
-                        <option value="3">⭐⭐⭐ 3 Sao (Bình thường)</option>
-                        <option value="2">⭐⭐ 2 Sao (Kém)</option>
-                        <option value="1">⭐ 1 Sao (Rất tệ)</option>
+                        <option value="5">5 Sao (Tuyệt vời)</option>
+                        <option value="4">4 Sao (Tốt)</option>
+                        <option value="3">3 Sao (Bình thường)</option>
+                        <option value="2">2 Sao (Kém)</option>
+                        <option value="1">1 Sao (Rất tệ)</option>
                     </select>
                 </div>
                 <div class="form-group">
                     <label>Nhận xét của bạn</label>
                     <textarea id="revComment" class="form-control" rows="3" placeholder="Chia sẻ trải nghiệm thực tế của bạn..."></textarea>
                 </div>
-                <button class="btn-card btn-buy-now" style="width:100%; padding:12px;" onclick="submitReview()">🌟 Gửi Đánh Giá Lên Sàn</button>
+                <button class="btn-card btn-buy-now" style="width:100%; padding:12px;" onclick="submitReview()">Gửi Đánh Giá Lên Sàn</button>
             </div>
 
             <div class="card-box">
-                <h3 class="card-title">⭐ Đánh Giá Từ Cộng Đồng Người Mua</h3>
+                <h3 class="card-title">Đánh Giá Từ Cộng Đồng Người Mua</h3>
                 <table>
                     <thead>
                         <tr><th>Khách Hàng</th><th>Sản Phẩm</th><th>Số Sao</th><th>Nhận Xét</th></tr>
@@ -563,7 +613,7 @@
                 <!-- Cột Trái: Cập nhật Thông tin & Địa chỉ Giao hàng -->
                 <div class="card-box">
                     <h3 class="card-title">
-                        <span>👤 Cập Nhật Thông Tin Cá Nhân & Địa Chỉ Nhận Hàng</span>
+                        <span>Cập Nhật Thông Tin Cá Nhân & Địa Chỉ Nhận Hàng</span>
                         <span class="badge badge-purple">Đồng bộ qua VNPAY Checkout</span>
                     </h3>
 
@@ -593,14 +643,14 @@
                     </div>
 
                     <button class="btn-card btn-buy-now" style="width:100%; padding:13px; font-size:14px;" onclick="saveBuyerProfile()">
-                        💾 Lưu Thông Tin Cá Nhân & Địa Chỉ Giao Hàng
+                        Lưu Thông Tin Cá Nhân & Địa Chỉ Giao Hàng
                     </button>
                 </div>
 
                 <!-- Cột Phải: Đổi Mật Khẩu Bảo Mật -->
                 <div class="card-box">
                     <h3 class="card-title">
-                        <span>🔒 Đổi Mật Khẩu Bảo Mật Tài Khoản</span>
+                        <span>Đổi Mật Khẩu Bảo Mật Tài Khoản</span>
                         <span class="badge badge-success">Mã hóa Bcrypt</span>
                     </h3>
                     <p style="font-size:13px; color:#6a1b9a; margin-bottom:16px; line-height:1.5;">
@@ -623,7 +673,7 @@
                     </div>
 
                     <button class="btn-card btn-purple" style="width:100%; padding:13px; font-size:14px; margin-top:8px;" onclick="changeBuyerPassword()">
-                        🔑 Xác Nhận Đổi Mật Khẩu Mới
+                        Xác Nhận Đổi Mật Khẩu Mới
                     </button>
                 </div>
             </div>
@@ -632,7 +682,7 @@
     </div>
 
     <div class="footer">
-        🌸 PinkyMart Buyer Portal - Giao Diện Đồng Bộ Trang Chủ • Tích Hợp Hồ Sơ Cá Nhân, Giỏ Hàng & Thanh Toán VNPAY
+        PinkyMart Buyer Portal - Cổng người mua
     </div>
 
     <script src="auth.js"></script>
@@ -696,7 +746,7 @@
                 Auth.saveAuth(currentToken, updatedUser);
                 document.getElementById('buyerName').innerText = updatedUser.full_name || updatedUser.username;
 
-                alert('✅ ' + data.message);
+                alert('' + data.message);
             } else {
                 alert('Lỗi: ' + (data.error || 'Không thể cập nhật thông tin'));
             }
@@ -724,7 +774,7 @@
             const data = await res.json();
 
             if (res.ok) {
-                alert('🔑 ' + data.message);
+                alert('' + data.message);
                 document.getElementById('pwCurrent').value = '';
                 document.getElementById('pwNew').value = '';
                 document.getElementById('pwConfirm').value = '';
@@ -757,12 +807,11 @@
                 if (catRes.ok) {
                     const data = await catRes.json();
                     const cats = data.category || [];
-                    document.getElementById('categoryFilter').innerHTML = `<option value="all">📑 Tất cả Danh mục</option>` +
+                    document.getElementById('categoryFilter').innerHTML = `<option value="all">Tất cả Danh mục</option>` +
                         cats.map(c => `<option value="${c.name}">${c.name} (${c.items})</option>`).join('');
 
                     document.getElementById('categoryRow').innerHTML = cats.map(c => `
                         <div class="cat-card" onclick="selectCategoryCard('${c.name}')">
-                            <img src="${c.icon || 'https://cdn-icons-png.flaticon.com/512/3502/3502601.png'}">
                             <div>
                                 <div style="font-weight:800; font-size:14px; color:#4a148c;">${c.name}</div>
                                 <div style="font-size:11.5px; color:#ad1457; font-weight:700;">${c.items} sản phẩm</div>
@@ -773,8 +822,8 @@
 
                 if (shopRes.ok) {
                     const shops = (await shopRes.json()).filter(s => s.status === 'Active');
-                    document.getElementById('shopFilter').innerHTML = `<option value="all">🏪 Tất cả Gian hàng (${shops.length})</option>` +
-                        shops.map(s => `<option value="${s.shop_name}">🏪 ${s.shop_name}</option>`).join('');
+                    document.getElementById('shopFilter').innerHTML = `<option value="all">Tất cả Gian hàng (${shops.length})</option>` +
+                        shops.map(s => `<option value="${s.shop_name}">${s.shop_name}</option>`).join('');
                 }
 
                 if (promoRes.ok) {
@@ -823,14 +872,14 @@
                 const out = p.quantity <= 0;
                 return `
                     <div class="product-card">
-                        ${p.flashSaleDiscount > 0 ? `<span class="badge-sale">⚡ -${p.flashSaleDiscount}%</span>` : ''}
+                        ${p.flashSaleDiscount > 0 ? `<span class="badge-sale">-${p.flashSaleDiscount}%</span>` : ''}
                         <span class="badge-stock">${out ? 'Hết hàng' : `Kho: ${p.quantity}`}</span>
                         <div>
                             <img src="${img}" class="product-img" alt="${p.productName}">
-                            <span class="shop-tag">🏪 ${p.shopName}</span>
+                            <span class="shop-tag">${p.shopName}</span>
                             <h4 style="color:#4a148c; font-size:15px; margin-bottom:5px;">${p.productName}</h4>
                             <div style="font-size:12px; color:#f59e0b; font-weight:700; margin-bottom:8px;">
-                                ⭐ ${p.rating || 4.8}/5 (${p.reviewCount || 0} đánh giá)
+                                ${p.rating || 4.8}/5 (${p.reviewCount || 0} đánh giá)
                             </div>
                         </div>
                         <div>
@@ -849,7 +898,7 @@
                                 </button>
                             </div>
                             <button class="btn-card btn-chat-outline" onclick="openChatWithShop('${p.shopName}', '${p.productName}')">
-                                💬 Chat hỏi Shop
+                                Chat hỏi Shop
                             </button>
                         </div>
                     </div>
@@ -876,7 +925,7 @@
                 if (redirectCart) {
                     window.location.href = 'cart.html';
                 } else {
-                    alert('🛒 Đã thêm "' + productName + '" vào giỏ hàng!');
+                    alert('Đã thêm "' + productName + '" vào giỏ hàng!');
                 }
             } else {
                 alert('Không thể thêm: ' + data.error);
@@ -889,7 +938,7 @@
 
         async function bargain(productId, productName, originalPrice, shopName) {
             const suggested = Math.round(originalPrice * 0.85);
-            const val = prompt(`🔥 MẶC CẢ TRỰC TIẾP VỚI [${shopName}]\nSản phẩm: ${productName}\nGiá niêm yết: ${originalPrice.toLocaleString('vi-VN')}đ\n\nNhập mức giá bạn muốn trả:`, suggested);
+            const val = prompt(`MẶC CẢ TRỰC TIẾP VỚI [${shopName}]\nSản phẩm: ${productName}\nGiá niêm yết: ${originalPrice.toLocaleString('vi-VN')}đ\n\nNhập mức giá bạn muốn trả:`, suggested);
             if (!val) return;
             const offeredPrice = Number(val);
             if (offeredPrice >= originalPrice || offeredPrice <= 0) return alert('Giá đề xuất phải nhỏ hơn giá niêm yết!');
@@ -899,7 +948,7 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ buyerName: buyer.username, productId, productName, shopName, originalPrice, offeredPrice })
             });
-            alert('🤝 Đã gửi yêu cầu trả giá đến Chủ Shop! Bạn có thể xem tại mục Mặc Cả.');
+            alert('Đã gửi yêu cầu trả giá đến Chủ Shop! Bạn có thể xem tại mục Mặc Cả.');
         }
 
         async function loadBargains() {
@@ -914,7 +963,7 @@
             tbody.innerHTML = mine.map(b => `
                 <tr>
                     <td><b>${b.productName}</b></td>
-                    <td><span class="badge badge-purple">🏪 ${b.shopName}</span></td>
+                    <td><span class="badge badge-purple">${b.shopName}</span></td>
                     <td style="text-decoration:line-through; color:#888;">${Number(b.originalPrice).toLocaleString('vi-VN')}đ</td>
                     <td style="color:#d81b60; font-weight:900;">${Number(b.offeredPrice).toLocaleString('vi-VN')}đ</td>
                     <td><span class="badge ${b.status === 'Đã chấp nhận' ? 'badge-success' : (b.status === 'Từ chối' ? 'badge-danger' : 'badge-pending')}">${b.status}</span></td>
@@ -936,7 +985,7 @@
                 return `
                     <tr>
                         <td><b>#${o._id.slice(-6).toUpperCase()}</b></td>
-                        <td><span class="badge badge-purple">🏪 ${o.shopName}</span></td>
+                        <td><span class="badge badge-purple">${o.shopName}</span></td>
                         <td>
                             <b>${o.productName}</b>
                             ${o.returnReason ? `<div style="color:#c62828; font-size:11.5px;">Khiếu nại: ${o.returnReason}</div>` : ''}
@@ -945,8 +994,8 @@
                         <td>${o.paymentMethod} <br><small style="color:#6a1b9a;">Mã vận đơn: ${o.trackingCode || 'Đang cấp'}</small></td>
                         <td><span class="badge ${stBadge}">${o.status}</span></td>
                         <td style="display:flex; gap:6px; flex-wrap:wrap;">
-                            ${o.status === 'Đang giao hàng' ? `<button class="btn-card btn-buy-now" onclick="updateMyOrder('${o._id}', 'Đã hoàn thành')">✅ Đã Nhận Hàng</button>` : ''}
-                            ${(o.status === 'Đang giao hàng' || o.status === 'Đã hoàn thành') ? `<button class="btn-card btn-purple" onclick="requestRefund('${o._id}')">🔄 Đổi Trả / Hoàn Tiền</button>` : ''}
+                            ${o.status === 'Đang giao hàng' ? `<button class="btn-card btn-buy-now" onclick="updateMyOrder('${o._id}', 'Đã hoàn thành')">Đã Nhận Hàng</button>` : ''}
+                            ${(o.status === 'Đang giao hàng' || o.status === 'Đã hoàn thành') ? `<button class="btn-card btn-purple" onclick="requestRefund('${o._id}')">Đổi Trả / Hoàn Tiền</button>` : ''}
                             ${(o.status === 'Chờ duyệt' || o.status === 'Chờ thanh toán VNPAY') ? `<button class="btn-card btn-pink-pastel" onclick="updateMyOrder('${o._id}', 'Hủy đơn')">Hủy Đơn</button>` : ''}
                         </td>
                     </tr>
@@ -981,7 +1030,7 @@
 
         async function loadBuyerChats() {
             const shop = document.getElementById('chatShopSelect').value;
-            document.getElementById('chatShopBadge').innerText = `🏪 ${shop}`;
+            document.getElementById('chatShopBadge').innerText = `${shop}`;
             const res = await Auth.apiFetch(`${API_BASE}/chats`);
             if (!res.ok) return;
             const list = (await res.json()).filter(c => c.shopName === shop && c.buyerName === buyer.username);
@@ -1015,9 +1064,9 @@
             const list = await res.json();
             document.getElementById('reviewsTableBody').innerHTML = list.map(r => `
                 <tr>
-                    <td><b>👤 ${r.buyerName}</b></td>
+                    <td><b>${r.buyerName}</b></td>
                     <td>${r.productName}</td>
-                    <td style="color:#f59e0b; font-weight:800;">⭐ ${r.rating}/5</td>
+                    <td style="color:#f59e0b; font-weight:800;">${r.rating}/5</td>
                     <td>${r.comment}</td>
                 </tr>
             `).join('');
@@ -1032,7 +1081,7 @@
                 method: 'POST',
                 body: JSON.stringify({ productName, rating, comment })
             });
-            alert('🌟 Đã gửi đánh giá sản phẩm thành công!');
+            alert('Đã gửi đánh giá sản phẩm thành công!');
             document.getElementById('revProdName').value = '';
             document.getElementById('revComment').value = '';
             loadReviews();
